@@ -1,0 +1,1106 @@
+{
+  "aether_lens": {
+    "name": "Aether Lens",
+    "file": "assets/icons/aether_lens.png",
+    "source": "cached",
+    "bytes": 12981
+  },
+  "aghanims_shard": {
+    "name": "Aghanim's Shard",
+    "file": "assets/icons/aghanims_shard.png",
+    "source": "cached",
+    "bytes": 12132
+  },
+  "ancient_janggo": {
+    "name": "Drum of Endurance",
+    "file": "assets/icons/ancient_janggo.png",
+    "source": "cached",
+    "bytes": 12534
+  },
+  "apex": {
+    "name": "Apex",
+    "file": "assets/icons/apex.png",
+    "source": "midway_gamefile",
+    "bytes": 13189
+  },
+  "arcane_blink": {
+    "name": "Arcane Blink",
+    "file": "assets/icons/arcane_blink.png",
+    "source": "cached",
+    "bytes": 15995
+  },
+  "arcane_boots": {
+    "name": "Arcane Boots",
+    "file": "assets/icons/arcane_boots.png",
+    "source": "cached",
+    "bytes": 10288
+  },
+  "arcanists_armor": {
+    "name": "Arcanist's Armor",
+    "file": "assets/icons/arcanists_armor.png",
+    "source": "midway_gamefile",
+    "bytes": 12760
+  },
+  "armlet": {
+    "name": "Armlet of Mordiggian",
+    "file": "assets/icons/armlet.png",
+    "source": "cached",
+    "bytes": 9817
+  },
+  "assault": {
+    "name": "Assault Cuirass",
+    "file": "assets/icons/assault.png",
+    "source": "cached",
+    "bytes": 14821
+  },
+  "ballista": {
+    "name": "Ballista",
+    "file": "assets/icons/ballista.png",
+    "source": "cached",
+    "bytes": 15835
+  },
+  "belt_of_strength": {
+    "name": "Belt of Strength",
+    "file": "assets/icons/belt_of_strength.png",
+    "source": "cached",
+    "bytes": 8979
+  },
+  "berserkers_sabatons": {
+    "name": "Sabatons of Mordiggian",
+    "file": "assets/icons/berserkers_sabatons.png",
+    "source": "cached",
+    "bytes": 13051
+  },
+  "bfury": {
+    "name": "Battle Fury",
+    "file": "assets/icons/bfury.png",
+    "source": "cached",
+    "bytes": 12027
+  },
+  "black_king_bar": {
+    "name": "Black King Bar",
+    "file": "assets/icons/black_king_bar.png",
+    "source": "cached",
+    "bytes": 12480
+  },
+  "blade_of_alacrity": {
+    "name": "Blade of Alacrity",
+    "file": "assets/icons/blade_of_alacrity.png",
+    "source": "cached",
+    "bytes": 8348
+  },
+  "blades_of_attack": {
+    "name": "Blades of Attack",
+    "file": "assets/icons/blades_of_attack.png",
+    "source": "cached",
+    "bytes": 9823
+  },
+  "blight_stone": {
+    "name": "Orb of Blight",
+    "file": "assets/icons/blight_stone.png",
+    "source": "cached",
+    "bytes": 13783
+  },
+  "blink": {
+    "name": "Blink Dagger",
+    "file": "assets/icons/blink.png",
+    "source": "cached",
+    "bytes": 12674
+  },
+  "blitz_knuckles": {
+    "name": "Blitz Knuckles",
+    "file": "assets/icons/blitz_knuckles.png",
+    "source": "cached",
+    "bytes": 11466
+  },
+  "bloodstone": {
+    "name": "Bloodstone",
+    "file": "assets/icons/bloodstone.png",
+    "source": "cached",
+    "bytes": 9157
+  },
+  "bloodthorn": {
+    "name": "Bloodthorn",
+    "file": "assets/icons/bloodthorn.png",
+    "source": "cached",
+    "bytes": 14222
+  },
+  "book_of_the_dead": {
+    "name": "Book of the Dead",
+    "file": "assets/icons/book_of_the_dead.png",
+    "source": "cached",
+    "bytes": 15951
+  },
+  "boots_of_bearing": {
+    "name": "Boots of Bearing",
+    "file": "assets/icons/boots_of_bearing.png",
+    "source": "cached",
+    "bytes": 12550
+  },
+  "boots_of_elves": {
+    "name": "Band of Elvenskin",
+    "file": "assets/icons/boots_of_elves.png",
+    "source": "cached",
+    "bytes": 9186
+  },
+  "boots_of_speed": {
+    "name": "Boots of Speed",
+    "file": "assets/icons/boots_of_speed.png",
+    "source": "cached",
+    "bytes": 9504
+  },
+  "bracer": {
+    "name": "Bracer",
+    "file": "assets/icons/bracer.png",
+    "source": "cached",
+    "bytes": 9417
+  },
+  "broadsword": {
+    "name": "Broadsword",
+    "file": "assets/icons/broadsword.png",
+    "source": "cached",
+    "bytes": 8605
+  },
+  "broom_handle": {
+    "name": "Broom Handle",
+    "file": "assets/icons/broom_handle.png",
+    "source": "cached",
+    "bytes": 15294
+  },
+  "buckler": {
+    "name": "Buckler",
+    "file": "assets/icons/buckler.png",
+    "source": "cached",
+    "bytes": 14085
+  },
+  "butterfly": {
+    "name": "Butterfly",
+    "file": "assets/icons/butterfly.png",
+    "source": "cached",
+    "bytes": 13121
+  },
+  "caduceus": {
+    "name": "Caduceus",
+    "file": "assets/icons/caduceus.png",
+    "source": "cached",
+    "bytes": 17270
+  },
+  "chainmail": {
+    "name": "Chainmail",
+    "file": "assets/icons/chainmail.png",
+    "source": "cached",
+    "bytes": 11290
+  },
+  "chasm_stone": {
+    "name": "Chasm Stone",
+    "file": "assets/icons/chasm_stone.png",
+    "source": "cached",
+    "bytes": 14673
+  },
+  "circlet": {
+    "name": "Circlet",
+    "file": "assets/icons/circlet.png",
+    "source": "cached",
+    "bytes": 8242
+  },
+  "claymore": {
+    "name": "Claymore",
+    "file": "assets/icons/claymore.png",
+    "source": "cached",
+    "bytes": 8364
+  },
+  "cloak": {
+    "name": "Cloak",
+    "file": "assets/icons/cloak.png",
+    "source": "cached",
+    "bytes": 8577
+  },
+  "consecrated_wraps": {
+    "name": "Consecrated Wraps",
+    "file": "assets/icons/consecrated_wraps.png",
+    "source": "cached",
+    "bytes": 16920
+  },
+  "crellas_crozier": {
+    "name": "Crella's Crozier",
+    "file": "assets/icons/crellas_crozier.png",
+    "source": "cached",
+    "bytes": 14476
+  },
+  "crimson_guard": {
+    "name": "Crimson Guard",
+    "file": "assets/icons/crimson_guard.png",
+    "source": "cached",
+    "bytes": 10899
+  },
+  "crown": {
+    "name": "Crown",
+    "file": "assets/icons/crown.png",
+    "source": "cached",
+    "bytes": 25381
+  },
+  "crystalys": {
+    "name": "Crystalys",
+    "file": "assets/icons/crystalys.png",
+    "source": "cached",
+    "bytes": 11726
+  },
+  "cyclone": {
+    "name": "Eul's Scepter of Divinity",
+    "file": "assets/icons/cyclone.png",
+    "source": "cached",
+    "bytes": 12289
+  },
+  "dagon": {
+    "name": "Dagon",
+    "file": "assets/icons/dagon.png",
+    "source": "cached",
+    "bytes": 9356
+  },
+  "dagon_2": {
+    "name": "Dagon (Level 2)",
+    "file": "assets/icons/dagon_2.png",
+    "source": "cached",
+    "bytes": 10764
+  },
+  "dagon_3": {
+    "name": "Dagon (Level 3)",
+    "file": "assets/icons/dagon_3.png",
+    "source": "cached",
+    "bytes": 11701
+  },
+  "dagon_4": {
+    "name": "Dagon (Level 4)",
+    "file": "assets/icons/dagon_4.png",
+    "source": "cached",
+    "bytes": 10874
+  },
+  "dagon_5": {
+    "name": "Dagon (Level 5)",
+    "file": "assets/icons/dagon_5.png",
+    "source": "cached",
+    "bytes": 11175
+  },
+  "demon_edge": {
+    "name": "Demon Edge",
+    "file": "assets/icons/demon_edge.png",
+    "source": "cached",
+    "bytes": 12595
+  },
+  "desolator": {
+    "name": "Desolator",
+    "file": "assets/icons/desolator.png",
+    "source": "cached",
+    "bytes": 12691
+  },
+  "devastator": {
+    "name": "Parasma",
+    "file": "assets/icons/devastator.png",
+    "source": "cached",
+    "bytes": 12778
+  },
+  "devils_will": {
+    "name": "Devil's Will",
+    "file": "assets/icons/devils_will.png",
+    "source": "midway_gamefile",
+    "bytes": 11615
+  },
+  "diadem": {
+    "name": "Diadem",
+    "file": "assets/icons/diadem.png",
+    "source": "cached",
+    "bytes": 15457
+  },
+  "dragon_lance": {
+    "name": "Dragon Lance",
+    "file": "assets/icons/dragon_lance.png",
+    "source": "cached",
+    "bytes": 12204
+  },
+  "eaglesong": {
+    "name": "Eaglesong",
+    "file": "assets/icons/eaglesong.png",
+    "source": "cached",
+    "bytes": 12875
+  },
+  "echo_sabre": {
+    "name": "Echo Sabre",
+    "file": "assets/icons/echo_sabre.png",
+    "source": "cached",
+    "bytes": 12939
+  },
+  "elven_tunic": {
+    "name": "Elven Tunic",
+    "file": "assets/icons/elven_tunic.png",
+    "source": "cached",
+    "bytes": 11787
+  },
+  "enchanted_quiver": {
+    "name": "Enchanted Quiver",
+    "file": "assets/icons/enchanted_quiver.png",
+    "source": "cached",
+    "bytes": 13254
+  },
+  "energy_booster": {
+    "name": "Energy Booster",
+    "file": "assets/icons/energy_booster.png",
+    "source": "cached",
+    "bytes": 12227
+  },
+  "ethereal_blade": {
+    "name": "Ethereal Blade",
+    "file": "assets/icons/ethereal_blade.png",
+    "source": "cached",
+    "bytes": 13248
+  },
+  "fairys_trinket": {
+    "name": "Fairy's Trinket",
+    "file": "assets/icons/fairys_trinket.png",
+    "source": "cached",
+    "bytes": 15882
+  },
+  "falcon_blade": {
+    "name": "Falcon Blade",
+    "file": "assets/icons/falcon_blade.png",
+    "source": "cached",
+    "bytes": 14095
+  },
+  "fluffy_hat": {
+    "name": "Fluffy Hat",
+    "file": "assets/icons/fluffy_hat.png",
+    "source": "cached",
+    "bytes": 14785
+  },
+  "force_boots": {
+    "name": "Force Boots",
+    "file": "assets/icons/force_boots.png",
+    "source": "cached",
+    "bytes": 16050
+  },
+  "force_staff": {
+    "name": "Force Staff",
+    "file": "assets/icons/force_staff.png",
+    "source": "cached",
+    "bytes": 11151
+  },
+  "gauntlets": {
+    "name": "Gauntlets of Strength",
+    "file": "assets/icons/gauntlets.png",
+    "source": "cached",
+    "bytes": 7416
+  },
+  "ghost": {
+    "name": "Ghost Scepter",
+    "file": "assets/icons/ghost.png",
+    "source": "cached",
+    "bytes": 13053
+  },
+  "giants_ring": {
+    "name": "Giant's Ring",
+    "file": "assets/icons/giants_ring.png",
+    "source": "cached",
+    "bytes": 13447
+  },
+  "glimmer_cape": {
+    "name": "Glimmer Cape",
+    "file": "assets/icons/glimmer_cape.png",
+    "source": "cached",
+    "bytes": 12961
+  },
+  "gloves": {
+    "name": "Gloves of Haste",
+    "file": "assets/icons/gloves.png",
+    "source": "cached",
+    "bytes": 9123
+  },
+  "greater_crit": {
+    "name": "Daedalus",
+    "file": "assets/icons/greater_crit.png",
+    "source": "cached",
+    "bytes": 11349
+  },
+  "guardian_greaves": {
+    "name": "Guardian Greaves",
+    "file": "assets/icons/guardian_greaves.png",
+    "source": "cached",
+    "bytes": 12748
+  },
+  "gungir": {
+    "name": "Gleipnir",
+    "file": "assets/icons/gungir.png",
+    "source": "cached",
+    "bytes": 16570
+  },
+  "harpoon": {
+    "name": "Harpoon",
+    "file": "assets/icons/harpoon.png",
+    "source": "cached",
+    "bytes": 13753
+  },
+  "havoc_hammer": {
+    "name": "Havoc Hammer",
+    "file": "assets/icons/havoc_hammer.png",
+    "source": "cached",
+    "bytes": 16061
+  },
+  "headdress": {
+    "name": "Headdress",
+    "file": "assets/icons/headdress.png",
+    "source": "cached",
+    "bytes": 12211
+  },
+  "helm_of_iron_will": {
+    "name": "Helm of Iron Will",
+    "file": "assets/icons/helm_of_iron_will.png",
+    "source": "cached",
+    "bytes": 9800
+  },
+  "hurricane_pike": {
+    "name": "Hurricane Pike",
+    "file": "assets/icons/hurricane_pike.png",
+    "source": "cached",
+    "bytes": 11835
+  },
+  "hydras_breath": {
+    "name": "Hydra's Breath",
+    "file": "assets/icons/hydras_breath.png",
+    "source": "cached",
+    "bytes": 15403
+  },
+  "hyperstone": {
+    "name": "Hyperstone",
+    "file": "assets/icons/hyperstone.png",
+    "source": "cached",
+    "bytes": 10867
+  },
+  "kaya": {
+    "name": "Kaya",
+    "file": "assets/icons/kaya.png",
+    "source": "cached",
+    "bytes": 14428
+  },
+  "kaya_and_sange": {
+    "name": "Kaya and Sange",
+    "file": "assets/icons/kaya_and_sange.png",
+    "source": "cached",
+    "bytes": 13848
+  },
+  "keen_optic": {
+    "name": "Keen Optic",
+    "file": "assets/icons/keen_optic.png",
+    "source": "cached",
+    "bytes": 15424
+  },
+  "khanda": {
+    "name": "Khanda",
+    "file": "assets/icons/khanda.png",
+    "source": "cached",
+    "bytes": 2004154
+  },
+  "maelstrom": {
+    "name": "Maelstrom",
+    "file": "assets/icons/maelstrom.png",
+    "source": "cached",
+    "bytes": 13081
+  },
+  "mage_slayer": {
+    "name": "Mage Slayer",
+    "file": "assets/icons/mage_slayer.png",
+    "source": "cached",
+    "bytes": 14555
+  },
+  "manta": {
+    "name": "Manta Style",
+    "file": "assets/icons/manta.png",
+    "source": "cached",
+    "bytes": 12106
+  },
+  "mantle_of_intelligence": {
+    "name": "Mantle of Intelligence",
+    "file": "assets/icons/mantle_of_intelligence.png",
+    "source": "cached",
+    "bytes": 9561
+  },
+  "mask_of_madness": {
+    "name": "Mask of Madness",
+    "file": "assets/icons/mask_of_madness.png",
+    "source": "cached",
+    "bytes": 11676
+  },
+  "mekansm": {
+    "name": "Mekansm",
+    "file": "assets/icons/mekansm.png",
+    "source": "cached",
+    "bytes": 11980
+  },
+  "meteor_hammer": {
+    "name": "Meteor Hammer",
+    "file": "assets/icons/meteor_hammer.png",
+    "source": "cached",
+    "bytes": 13811
+  },
+  "minotaur_horn": {
+    "name": "Minotaur Horn",
+    "file": "assets/icons/minotaur_horn.png",
+    "source": "cached",
+    "bytes": 12064
+  },
+  "mithril_hammer": {
+    "name": "Mithril Hammer",
+    "file": "assets/icons/mithril_hammer.png",
+    "source": "cached",
+    "bytes": 11514
+  },
+  "mjollnir": {
+    "name": "Mjollnir",
+    "file": "assets/icons/mjollnir.png",
+    "source": "cached",
+    "bytes": 12604
+  },
+  "monkey_king_bar": {
+    "name": "Monkey King Bar",
+    "file": "assets/icons/monkey_king_bar.png",
+    "source": "cached",
+    "bytes": 7007
+  },
+  "moon_shard": {
+    "name": "Moon Shard",
+    "file": "assets/icons/moon_shard.png",
+    "source": "cached",
+    "bytes": 13950
+  },
+  "morbid_mask": {
+    "name": "Morbid Mask",
+    "file": "assets/icons/morbid_mask.png",
+    "source": "cached",
+    "bytes": 10211
+  },
+  "mystic_staff": {
+    "name": "Mystic Staff",
+    "file": "assets/icons/mystic_staff.png",
+    "source": "cached",
+    "bytes": 12349
+  },
+  "necronomicon": {
+    "name": "Necronomicon",
+    "file": "assets/icons/necronomicon.png",
+    "source": "cached",
+    "bytes": 11472
+  },
+  "necronomicon_2": {
+    "name": "Necronomicon (Level 2)",
+    "file": "assets/icons/necronomicon_2.png",
+    "source": "cached",
+    "bytes": 11033
+  },
+  "necronomicon_3": {
+    "name": "Necronomicon (Level 3)",
+    "file": "assets/icons/necronomicon_3.png",
+    "source": "cached",
+    "bytes": 12572
+  },
+  "null_talisman": {
+    "name": "Null Talisman",
+    "file": "assets/icons/null_talisman.png",
+    "source": "cached",
+    "bytes": 10884
+  },
+  "oblivion_staff": {
+    "name": "Oblivion Staff",
+    "file": "assets/icons/oblivion_staff.png",
+    "source": "cached",
+    "bytes": 10884
+  },
+  "octarine_core": {
+    "name": "Octarine Core",
+    "file": "assets/icons/octarine_core.png",
+    "source": "cached",
+    "bytes": 14135
+  },
+  "ogre_axe": {
+    "name": "Ogre Axe",
+    "file": "assets/icons/ogre_axe.png",
+    "source": "cached",
+    "bytes": 10967
+  },
+  "orb_of_frost": {
+    "name": "Orb of Frost",
+    "file": "assets/icons/orb_of_frost.png",
+    "source": "cached",
+    "bytes": 9943
+  },
+  "orb_of_venom": {
+    "name": "Orb of Venom",
+    "file": "assets/icons/orb_of_venom.png",
+    "source": "cached",
+    "bytes": 11135
+  },
+  "orchid": {
+    "name": "Orchid Malevolence",
+    "file": "assets/icons/orchid.png",
+    "source": "cached",
+    "bytes": 12304
+  },
+  "overwhelming_blink": {
+    "name": "Overwhelming Blink",
+    "file": "assets/icons/overwhelming_blink.png",
+    "source": "cached",
+    "bytes": 16422
+  },
+  "paladin_sword": {
+    "name": "Paladin Sword",
+    "file": "assets/icons/paladin_sword.png",
+    "source": "cached",
+    "bytes": 14292
+  },
+  "pavise": {
+    "name": "Pavise",
+    "file": "assets/icons/pavise.png",
+    "source": "cached",
+    "bytes": 13827
+  },
+  "pelt_of_the_old_wolf": {
+    "name": "Pelt of the Old Wolf",
+    "file": "assets/icons/pelt_of_the_old_wolf.png",
+    "source": "midway_gamefile",
+    "bytes": 11018
+  },
+  "penta_edged_sword": {
+    "name": "Penta-Edged Sword",
+    "file": "assets/icons/penta_edged_sword.png",
+    "source": "cached",
+    "bytes": 14682
+  },
+  "perseverance": {
+    "name": "Perseverance",
+    "file": "assets/icons/perseverance.png",
+    "source": "cached",
+    "bytes": 10974
+  },
+  "phase_boots": {
+    "name": "Phase Boots",
+    "file": "assets/icons/phase_boots.png",
+    "source": "cached",
+    "bytes": 11585
+  },
+  "phylactery": {
+    "name": "Phylactery",
+    "file": "assets/icons/phylactery.png",
+    "source": "cached",
+    "bytes": 2002526
+  },
+  "pipe_of_insight": {
+    "name": "Pipe of Insight",
+    "file": "assets/icons/pipe_of_insight.png",
+    "source": "cached",
+    "bytes": 12131
+  },
+  "platemail": {
+    "name": "Platemail",
+    "file": "assets/icons/platemail.png",
+    "source": "cached",
+    "bytes": 12433
+  },
+  "point_booster": {
+    "name": "Point Booster",
+    "file": "assets/icons/point_booster.png",
+    "source": "cached",
+    "bytes": 12751
+  },
+  "power_treads": {
+    "name": "Power Treads",
+    "file": "assets/icons/power_treads.png",
+    "source": "cached",
+    "bytes": 11637
+  },
+  "princes_knife": {
+    "name": "Prince's Knife",
+    "file": "assets/icons/princes_knife.png",
+    "source": "cached",
+    "bytes": 14138
+  },
+  "quarterstaff": {
+    "name": "Quarterstaff",
+    "file": "assets/icons/quarterstaff.png",
+    "source": "cached",
+    "bytes": 8310
+  },
+  "quelling_blade": {
+    "name": "Quelling Blade",
+    "file": "assets/icons/quelling_blade.png",
+    "source": "cached",
+    "bytes": 9499
+  },
+  "quickening_charm": {
+    "name": "Quickening Charm",
+    "file": "assets/icons/quickening_charm.png",
+    "source": "cached",
+    "bytes": 11110
+  },
+  "radiance": {
+    "name": "Radiance",
+    "file": "assets/icons/radiance.png",
+    "source": "cached",
+    "bytes": 12299
+  },
+  "reaver": {
+    "name": "Reaver",
+    "file": "assets/icons/reaver.png",
+    "source": "cached",
+    "bytes": 13538
+  },
+  "recipe": {
+    "name": "Recipe",
+    "file": "assets/icons/recipe.png",
+    "source": "cached",
+    "bytes": 12321
+  },
+  "refresher": {
+    "name": "Refresher Orb",
+    "file": "assets/icons/refresher.png",
+    "source": "cached",
+    "bytes": 11147
+  },
+  "ring_of_basilius": {
+    "name": "Ring of Basilius",
+    "file": "assets/icons/ring_of_basilius.png",
+    "source": "cached",
+    "bytes": 12164
+  },
+  "ring_of_health": {
+    "name": "Ring of Health",
+    "file": "assets/icons/ring_of_health.png",
+    "source": "cached",
+    "bytes": 9005
+  },
+  "ring_of_protection": {
+    "name": "Ring of Protection",
+    "file": "assets/icons/ring_of_protection.png",
+    "source": "cached",
+    "bytes": 8824
+  },
+  "ring_of_regen": {
+    "name": "Ring of Regen",
+    "file": "assets/icons/ring_of_regen.png",
+    "source": "cached",
+    "bytes": 8486
+  },
+  "ring_of_tarrasque": {
+    "name": "Ring of Tarrasque",
+    "file": "assets/icons/ring_of_tarrasque.png",
+    "source": "cached",
+    "bytes": 19749
+  },
+  "ristuls_devotion": {
+    "name": "Ristul's Devotion",
+    "file": "assets/icons/ristuls_devotion.png",
+    "source": "cached",
+    "bytes": 14436
+  },
+  "robe": {
+    "name": "Robe of the Magi",
+    "file": "assets/icons/robe.png",
+    "source": "cached",
+    "bytes": 12005
+  },
+  "rod_of_atos": {
+    "name": "Rod of Atos",
+    "file": "assets/icons/rod_of_atos.png",
+    "source": "cached",
+    "bytes": 11419
+  },
+  "sacred_relic": {
+    "name": "Sacred Relic",
+    "file": "assets/icons/sacred_relic.png",
+    "source": "cached",
+    "bytes": 10915
+  },
+  "sages_mask": {
+    "name": "Sage's Mask",
+    "file": "assets/icons/sages_mask.png",
+    "source": "cached",
+    "bytes": 10275
+  },
+  "sange": {
+    "name": "Sange",
+    "file": "assets/icons/sange.png",
+    "source": "cached",
+    "bytes": 10295
+  },
+  "sange_and_yasha": {
+    "name": "Sange and Yasha",
+    "file": "assets/icons/sange_and_yasha.png",
+    "source": "cached",
+    "bytes": 15479
+  },
+  "satanic": {
+    "name": "Satanic",
+    "file": "assets/icons/satanic.png",
+    "source": "cached",
+    "bytes": 12148
+  },
+  "shadow_amulet": {
+    "name": "Shadow Amulet",
+    "file": "assets/icons/shadow_amulet.png",
+    "source": "cached",
+    "bytes": 12180
+  },
+  "shawl": {
+    "name": "Shawl",
+    "file": "assets/icons/shawl.png",
+    "source": "cached",
+    "bytes": 11546
+  },
+  "shivas_guard": {
+    "name": "Shiva's Guard",
+    "file": "assets/icons/shivas_guard.png",
+    "source": "cached",
+    "bytes": 14131
+  },
+  "skadi": {
+    "name": "Eye of Skadi",
+    "file": "assets/icons/skadi.png",
+    "source": "cached",
+    "bytes": 13232
+  },
+  "slippers": {
+    "name": "Slippers of Agility",
+    "file": "assets/icons/slippers.png",
+    "source": "cached",
+    "bytes": 8812
+  },
+  "slippers_of_the_abyss": {
+    "name": "Slippers of the Abyss",
+    "file": "assets/icons/slippers_of_the_abyss.png",
+    "source": "midway_gamefile",
+    "bytes": 11163
+  },
+  "solar_crest": {
+    "name": "Solar Crest",
+    "file": "assets/icons/solar_crest.png",
+    "source": "cached",
+    "bytes": 13606
+  },
+  "soul_booster": {
+    "name": "Soul Booster",
+    "file": "assets/icons/soul_booster.png",
+    "source": "cached",
+    "bytes": 12089
+  },
+  "soul_ring": {
+    "name": "Soul Ring",
+    "file": "assets/icons/soul_ring.png",
+    "source": "cached",
+    "bytes": 10553
+  },
+  "specialists_array": {
+    "name": "Specialist's Array",
+    "file": "assets/icons/specialists_array.png",
+    "source": "cached",
+    "bytes": 13120
+  },
+  "spell_prism": {
+    "name": "Spell Prism",
+    "file": "assets/icons/spell_prism.png",
+    "source": "cached",
+    "bytes": 13681
+  },
+  "splintmail": {
+    "name": "Splintmail",
+    "file": "assets/icons/splintmail.png",
+    "source": "cached",
+    "bytes": 13183
+  },
+  "staff_of_wizardry": {
+    "name": "Staff of Wizardry",
+    "file": "assets/icons/staff_of_wizardry.png",
+    "source": "cached",
+    "bytes": 11183
+  },
+  "starforge": {
+    "name": "Starforge",
+    "file": "assets/icons/starforge.png",
+    "source": "cached",
+    "bytes": 15665
+  },
+  "swift_blink": {
+    "name": "Swift Blink",
+    "file": "assets/icons/swift_blink.png",
+    "source": "cached",
+    "bytes": 14816
+  },
+  "talisman_of_evasion": {
+    "name": "Talisman of Evasion",
+    "file": "assets/icons/talisman_of_evasion.png",
+    "source": "cached",
+    "bytes": 11768
+  },
+  "telescope": {
+    "name": "Telescope",
+    "file": "assets/icons/telescope.png",
+    "source": "cached",
+    "bytes": 15106
+  },
+  "tiara_of_selemene": {
+    "name": "Tiara of Selemene",
+    "file": "assets/icons/tiara_of_selemene.png",
+    "source": "cached",
+    "bytes": 11360
+  },
+  "timeless_relic": {
+    "name": "Timeless Relic",
+    "file": "assets/icons/timeless_relic.png",
+    "source": "cached",
+    "bytes": 16498
+  },
+  "tranquil_boots": {
+    "name": "Tranquil Boots",
+    "file": "assets/icons/tranquil_boots.png",
+    "source": "cached",
+    "bytes": 12208
+  },
+  "treads_of_ermacor": {
+    "name": "Treads of Ermacor",
+    "file": "assets/icons/treads_of_ermacor.png",
+    "source": "midway_gamefile",
+    "bytes": 12206
+  },
+  "trickster_cloak": {
+    "name": "Trickster Cloak",
+    "file": "assets/icons/trickster_cloak.png",
+    "source": "cached",
+    "bytes": 14682
+  },
+  "trident": {
+    "name": "Trident",
+    "file": "assets/icons/trident.png",
+    "source": "midway_gamefile",
+    "bytes": 12420
+  },
+  "ultimate_orb": {
+    "name": "Ultimate Orb",
+    "file": "assets/icons/ultimate_orb.png",
+    "source": "cached",
+    "bytes": 13192
+  },
+  "ultimate_scepter": {
+    "name": "Aghanim's Scepter",
+    "file": "assets/icons/ultimate_scepter.png",
+    "source": "cached",
+    "bytes": 11813
+  },
+  "vambrace": {
+    "name": "Vambrace",
+    "file": "assets/icons/vambrace.png",
+    "source": "cached",
+    "bytes": 12164
+  },
+  "vampire_fangs": {
+    "name": "Vampire Fangs",
+    "file": "assets/icons/vampire_fangs.png",
+    "source": "cached",
+    "bytes": 14699
+  },
+  "vanguard": {
+    "name": "Vanguard",
+    "file": "assets/icons/vanguard.png",
+    "source": "cached",
+    "bytes": 12908
+  },
+  "veil_of_discord": {
+    "name": "Veil of Discord",
+    "file": "assets/icons/veil_of_discord.png",
+    "source": "cached",
+    "bytes": 10311
+  },
+  "vermillion_robe": {
+    "name": "Vermillion Robe",
+    "file": "assets/icons/vermillion_robe.png",
+    "source": "midway_gamefile",
+    "bytes": 11307
+  },
+  "vindicators_axe": {
+    "name": "Vindicator's Axe",
+    "file": "assets/icons/vindicators_axe.png",
+    "source": "midway_gamefile",
+    "bytes": 10769
+  },
+  "vitality_booster": {
+    "name": "Vitality Booster",
+    "file": "assets/icons/vitality_booster.png",
+    "source": "cached",
+    "bytes": 12239
+  },
+  "vladmir": {
+    "name": "Vladmir's Offering",
+    "file": "assets/icons/vladmir.png",
+    "source": "cached",
+    "bytes": 11815
+  },
+  "void_stone": {
+    "name": "Void Stone",
+    "file": "assets/icons/void_stone.png",
+    "source": "cached",
+    "bytes": 10316
+  },
+  "voodoo_mask": {
+    "name": "Voodoo Mask",
+    "file": "assets/icons/voodoo_mask.png",
+    "source": "cached",
+    "bytes": 14204
+  },
+  "wand_of_the_brine": {
+    "name": "Wand of the Brine",
+    "file": "assets/icons/wand_of_the_brine.png",
+    "source": "cached",
+    "bytes": 25381
+  },
+  "watchers_gaze": {
+    "name": "Watcher's Gaze",
+    "file": "assets/icons/watchers_gaze.png",
+    "source": "midway_gamefile",
+    "bytes": 12072
+  },
+  "wind_lace": {
+    "name": "Wind Lace",
+    "file": "assets/icons/wind_lace.png",
+    "source": "cached",
+    "bytes": 13692
+  },
+  "wind_waker": {
+    "name": "Wind Waker",
+    "file": "assets/icons/wind_waker.png",
+    "source": "cached",
+    "bytes": 14983
+  },
+  "witch_blade": {
+    "name": "Witch Blade",
+    "file": "assets/icons/witch_blade.png",
+    "source": "cached",
+    "bytes": 16223
+  },
+  "wizard_hat": {
+    "name": "Wizard Hat",
+    "file": "assets/icons/wizard_hat.png",
+    "source": "cached",
+    "bytes": 13949
+  },
+  "wraith_band": {
+    "name": "Wraith Band",
+    "file": "assets/icons/wraith_band.png",
+    "source": "cached",
+    "bytes": 10711
+  },
+  "yasha": {
+    "name": "Yasha",
+    "file": "assets/icons/yasha.png",
+    "source": "cached",
+    "bytes": 11050
+  },
+  "yasha_and_kaya": {
+    "name": "Yasha and Kaya",
+    "file": "assets/icons/yasha_and_kaya.png",
+    "source": "cached",
+    "bytes": 14801
+  }
+}

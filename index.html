@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dota 2: Midway of Madness — Complete Items &amp; Antiques Crafting Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Command Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L20 7v10l-8 5-8-5V7l8-5z" />
+            <path d="M12 7l4 2.5v5L12 17l-4-2.5v-5L12 7z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Midway of Madness</h1>
+          <div class="brand-sub">
+            <span>Items &amp; Antiques Atlas</span>
+            <span class="dot-sep" aria-hidden="true">•</span>
+            <span class="patch-pill">Patch 7.42 • 183 Items</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- View Mode Switcher: Tree Atlas vs Browse Cards -->
+      <div class="view-switcher" role="tablist" aria-label="View mode">
+        <button type="button" class="view-tab active" id="viewTabTree" data-view="tree" role="tab" aria-selected="true">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="3" cy="8" r="1.7" />
+            <circle cx="13" cy="4" r="1.7" />
+            <circle cx="13" cy="12" r="1.7" />
+            <path d="M4.7 8H8.5M8.5 8V4H11.3M8.5 8V12H11.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Tree Atlas
+        </button>
+        <button type="button" class="view-tab" id="viewTabCards" data-view="cards" role="tab" aria-selected="false">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="2" y="2.5" width="5" height="4.5" rx="1" />
+            <rect x="9" y="2.5" width="5" height="4.5" rx="1" />
+            <rect x="2" y="9" width="5" height="4.5" rx="1" />
+            <rect x="9" y="9" width="5" height="4.5" rx="1" />
+          </svg>
+          Browse Cards
+        </button>
+      </div>
+    </div>
+
+    <!-- Universal Search Input + Dropdown (All 183 Items, Stats, Abilities) -->
+    <div class="search-wrap" id="searchWrap">
+      <svg class="search-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="9" cy="9" r="6" />
+        <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round" />
+      </svg>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search all 183 items (Arcane Boots, Reaver, Apex, lifesteal)..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search all Midway of Madness items, stats, or abilities"
+        aria-expanded="false"
+        aria-controls="searchDropdown"
+      />
+      <kbd class="search-kbd" id="searchKbd" title="Press / to search">/</kbd>
+      <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>&times;</button>
+      <div class="search-dropdown" id="searchDropdown" role="listbox" hidden></div>
+    </div>
+
+    <!-- 22-Antique Achievement Tracker -->
+    <div class="topbar-right">
+      <button type="button" class="achievement-widget" id="achievementBtn" aria-expanded="false" title="Track 22-Antique Achievement Progress">
+        <div class="ach-header">
+          <span class="ach-label">
+            <svg class="ach-trophy" viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M5 3a1 1 0 00-1 1v2a4 4 0 003 3.87V12H5.5a.75.75 0 000 1.5h9a.75.75 0 000-1.5H13V9.87A4 4 0 0016 6V4a1 1 0 00-1-1H5zm-2 2h1v1a2.5 2.5 0 01-1-.8V5zm14 0v.2a2.5 2.5 0 01-1 .8V5h1zM6 15.5a.75.75 0 01.75-.75h6.5a.75.75 0 010 1.5h-6.5a.75.75 0 01-.75-.75z" />
+            </svg>
+            Crafted Goal
+          </span>
+          <span class="ach-count" id="achCount">0 / 22</span>
+        </div>
+        <div class="ach-bar-track" aria-hidden="true">
+          <div class="ach-bar-fill" id="achBarFill" style="width: 0%"></div>
+        </div>
+      </button>
+
+      <!-- Achievement Popover -->
+      <div class="ach-popover" id="achPopover" hidden>
+        <div class="ach-pop-head">
+          <div>
+            <h3>22-Antique Achievement</h3>
+            <p id="achPopSubtitle">Craft 22 of the 26 qualifying Antiques</p>
+          </div>
+          <button type="button" class="icon-btn-sm" id="achPopClose" aria-label="Close achievement panel">&times;</button>
+        </div>
+        <div class="ach-pop-stats">
+          <div class="ach-stat">
+            <span class="ach-stat-val" id="achCraftedTotal">0</span>
+            <span class="ach-stat-lbl">Crafted</span>
+          </div>
+          <div class="ach-stat">
+            <span class="ach-stat-val" id="achRemaining">22</span>
+            <span class="ach-stat-lbl">To Goal</span>
+          </div>
+          <div class="ach-stat">
+            <span class="ach-stat-val">26</span>
+            <span class="ach-stat-lbl">Qualifying</span>
+          </div>
+        </div>
+        <div class="ach-pop-list" id="achPopList"></div>
+        <div class="ach-pop-footer">
+          <span class="ach-note">Vambrace counts toward the 26 qualifying Antiques.</span>
+          <button type="button" class="btn-ghost-danger" id="clearCraftedBtn">Reset All</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Secondary Filter & Display Controls Sub-bar -->
+  <div class="subbar" role="navigation" aria-label="Scope, category filters, and hero pool">
+    <div class="subbar-left">
+      <!-- Scope Switcher: Antiques vs Full Shop (All 114 Craftables incl. Arcane Boots, Greaves, etc.) -->
+      <div class="scope-switcher" id="scopeSwitcher" role="group" aria-label="Item catalog scope">
+        <button type="button" class="scope-btn active" data-scope="antiques">Antiques</button>
+        <button type="button" class="scope-btn" data-scope="shop">All Shop Items</button>
+      </div>
+
+      <!-- Dynamic Category / Branch Focus Pills -->
+      <div class="branch-pills" id="branchPills"></div>
+    </div>
+
+    <div class="subbar-right">
+      <!-- Hero Pool Filter -->
+      <div class="hero-filter-wrap">
+        <label class="sr-only" for="heroFilterSelect">Filter by Hero Pool</label>
+        <select id="heroFilterSelect" class="hero-select" title="Highlight or filter items available in a specific hero's shop pool">
+          <option value="">All 31 Heroes</option>
+        </select>
+      </div>
+
+      <!-- Tree-only Controls -->
+      <div class="tree-controls-group" id="treeControlsGroup">
+        <button type="button" class="density-toggle star-active" id="layoutModeToggle" title="Switch between 5-Point Star Hub layout and Linear Left-to-Right layout">
+          <span id="layoutModeLabel">★ Star Layout</span>
+        </button>
+        <button type="button" class="density-toggle" id="treeCompactToggle" title="Toggle between Full Tree (all ingredients) and Compact Overview">
+          <span class="density-dot"></span>
+          <span id="treeCompactLabel">Full Tree</span>
+        </button>
+      </div>
+
+      <!-- Cards-only Status Controls -->
+      <div class="cards-controls-group" id="cardsControlsGroup" hidden>
+        <div class="cards-filter-pills" id="cardsStatusFilter">
+          <button type="button" class="mini-filter active" data-filter="all">All</button>
+          <button type="button" class="mini-filter" data-filter="new">NEW (4)</button>
+          <button type="button" class="mini-filter" data-filter="uncrafted">Uncrafted</button>
+          <button type="button" class="mini-filter" data-filter="crafted">Crafted</button>
+          <button type="button" class="mini-filter" data-filter="intermediates">Intermediates (7)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Interactive Canvas Viewport (Tree Atlas View) -->
+  <main class="viewport" id="viewport" aria-label="Interactive Crafting Tree Canvas">
+    <div class="canvas-grid" id="canvasGrid" aria-hidden="true"></div>
+
+    <!-- GPU-Accelerated Transformed Stage -->
+    <div class="stage" id="stage">
+      <svg class="edges-layer" id="edgesLayer" aria-hidden="true"></svg>
+      <div class="nodes-layer" id="nodesLayer"></div>
+    </div>
+
+    <!-- Compact Color Legend Pill (Top-Left of Canvas) -->
+    <div class="canvas-legend" aria-label="Tier Legend">
+      <span class="legend-item"><i class="swatch swatch-antique"></i>Antique</span>
+      <span class="legend-item"><i class="swatch swatch-intermediate"></i>Intermediate</span>
+      <span class="legend-item"><i class="swatch swatch-upgraded"></i>Shop Upgrade</span>
+      <span class="legend-item"><i class="swatch swatch-base"></i>Base</span>
+      <span class="legend-item"><i class="swatch swatch-crafted"></i>Crafted</span>
+    </div>
+
+    <!-- Active Selection Banner -->
+    <div class="lineage-banner" id="lineageBanner" hidden>
+      <span class="lineage-dot" aria-hidden="true"></span>
+      <span id="lineageBannerText">Highlighting crafting lineage</span>
+      <button type="button" class="lineage-clear-btn" id="lineageClearBtn">Clear</button>
+    </div>
+
+    <!-- Subtle Interaction Helper Pill -->
+    <div class="help-hint" id="helpHint">
+      <span><strong>Click</strong> any item for specs, recipes &amp; hero pool</span>
+      <span class="dot-sep">•</span>
+      <span>Switch to <strong>All Shop Items</strong> for Arcane Boots, Greaves &amp; all 122 craftables</span>
+      <button type="button" class="help-hint-close" id="helpHintClose" aria-label="Dismiss tip">&times;</button>
+    </div>
+
+    <!-- Bottom-Left Interactive Minimap -->
+    <aside class="minimap-panel" id="minimapPanel" aria-label="Tree Minimap">
+      <div class="minimap-head">
+        <span>ATLAS MINIMAP</span>
+        <button type="button" class="minimap-toggle" id="minimapToggle" title="Toggle minimap" aria-label="Toggle minimap">−</button>
+      </div>
+      <div class="minimap-body" id="minimapBody">
+        <canvas id="minimapCanvas" width="224" height="156"></canvas>
+        <div class="minimap-viewport" id="minimapViewport"></div>
+      </div>
+    </aside>
+
+    <!-- Bottom-Right Pan/Zoom HUD -->
+    <div class="camera-hud" role="toolbar" aria-label="Canvas Zoom Controls">
+      <button type="button" class="hud-btn" id="zoomOutBtn" title="Zoom Out (-)" aria-label="Zoom Out">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M3.5 8h9" stroke-linecap="round" />
+        </svg>
+      </button>
+      <span class="hud-zoom-val" id="zoomReadout" title="Current Zoom Level">100%</span>
+      <button type="button" class="hud-btn" id="zoomInBtn" title="Zoom In (+)" aria-label="Zoom In">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M8 3.5v9M3.5 8h9" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="hud-divider" aria-hidden="true"></div>
+      <button type="button" class="hud-btn hud-btn-text" id="fitViewBtn" title="Fit Entire Tree (0)">Fit All</button>
+      <button type="button" class="hud-btn hud-btn-text" id="resetViewBtn" title="Reset Selection & Camera">Reset</button>
+    </div>
+  </main>
+
+  <!-- Readable Browse Cards View -->
+  <section class="cards-view" id="cardsView" aria-label="Browse Items Cards" hidden>
+    <div class="cards-container" id="cardsContainer"></div>
+  </section>
+
+  <!-- Hover Quick-Spec Tooltip -->
+  <div class="hover-tooltip" id="hoverTooltip" role="tooltip" hidden></div>
+
+  <!-- Right-Side Slide-Over Node Inspector Drawer -->
+  <aside class="inspector" id="inspector" aria-label="Item Inspector" aria-hidden="true">
+    <div class="inspector-inner" id="inspectorInner"></div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
