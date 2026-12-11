@@ -5,158 +5,220 @@ window.MIDWAY_DATA = {
   "heroes": [
     {
       "id": "npc_dota_hero_arc_warden",
+      "shortName": "arc_warden",
       "name": "Arc Warden",
-      "attr": "all"
+      "attr": "all",
+      "icon": "assets/heroes/arc_warden.png"
     },
     {
       "id": "npc_dota_hero_axe",
+      "shortName": "axe",
       "name": "Axe",
-      "attr": "strength"
+      "attr": "strength",
+      "icon": "assets/heroes/axe.png"
     },
     {
       "id": "npc_dota_hero_bex",
+      "shortName": "bex",
       "name": "Bex & Bogg",
-      "attr": "intellect"
+      "attr": "intellect",
+      "icon": "assets/heroes/bex.png"
     },
     {
       "id": "npc_dota_hero_crystal_maiden",
+      "shortName": "crystal_maiden",
       "name": "Crystal Maiden",
-      "attr": "intellect"
+      "attr": "intellect",
+      "icon": "assets/heroes/crystal_maiden.png"
     },
     {
       "id": "npc_dota_hero_dark_seer",
+      "shortName": "dark_seer",
       "name": "Dark Seer",
-      "attr": "intellect"
+      "attr": "intellect",
+      "icon": "assets/heroes/dark_seer.png"
     },
     {
       "id": "npc_dota_hero_dawnbreaker",
+      "shortName": "dawnbreaker",
       "name": "Dawnbreaker",
-      "attr": "strength"
+      "attr": "strength",
+      "icon": "assets/heroes/dawnbreaker.png"
     },
     {
       "id": "npc_dota_hero_dazzle",
+      "shortName": "dazzle",
       "name": "Dazzle",
-      "attr": "all"
+      "attr": "all",
+      "icon": "assets/heroes/dazzle.png"
     },
     {
       "id": "npc_dota_hero_gyrocopter",
+      "shortName": "gyrocopter",
       "name": "Gyrocopter",
-      "attr": "agility"
+      "attr": "agility",
+      "icon": "assets/heroes/gyrocopter.png"
     },
     {
       "id": "npc_dota_hero_hoodwink",
+      "shortName": "hoodwink",
       "name": "Hoodwink",
-      "attr": "agility"
+      "attr": "agility",
+      "icon": "assets/heroes/hoodwink.png"
     },
     {
       "id": "npc_dota_hero_invoker",
+      "shortName": "invoker",
       "name": "Invoker",
-      "attr": "intellect"
+      "attr": "intellect",
+      "icon": "assets/heroes/invoker.png"
     },
     {
       "id": "npc_dota_hero_keeper_of_the_light",
+      "shortName": "keeper_of_the_light",
       "name": "Keeper of the Light",
-      "attr": "intellect"
+      "attr": "intellect",
+      "icon": "assets/heroes/keeper_of_the_light.png"
     },
     {
       "id": "npc_dota_hero_kez",
+      "shortName": "kez",
       "name": "Kez",
-      "attr": "agility"
+      "attr": "agility",
+      "icon": "assets/heroes/kez.png"
     },
     {
       "id": "npc_dota_hero_kunkka",
+      "shortName": "kunkka",
       "name": "Kunkka",
-      "attr": "strength"
+      "attr": "strength",
+      "icon": "assets/heroes/kunkka.png"
     },
     {
       "id": "npc_dota_hero_largo",
+      "shortName": "largo",
       "name": "Largo",
-      "attr": "strength"
+      "attr": "strength",
+      "icon": "assets/heroes/largo.png"
     },
     {
       "id": "npc_dota_hero_legion_commander",
+      "shortName": "legion_commander",
       "name": "Legion Commander",
-      "attr": "strength"
+      "attr": "strength",
+      "icon": "assets/heroes/legion_commander.png"
     },
     {
       "id": "npc_dota_hero_lina",
+      "shortName": "lina",
       "name": "Lina",
-      "attr": "intellect"
+      "attr": "intellect",
+      "icon": "assets/heroes/lina.png"
     },
     {
       "id": "npc_dota_hero_marci",
+      "shortName": "marci",
       "name": "Marci",
-      "attr": "all"
+      "attr": "all",
+      "icon": "assets/heroes/marci.png"
     },
     {
       "id": "npc_dota_hero_mars",
+      "shortName": "mars",
       "name": "Mars",
-      "attr": "strength"
+      "attr": "strength",
+      "icon": "assets/heroes/mars.png"
     },
     {
       "id": "npc_dota_hero_mirana",
+      "shortName": "mirana",
       "name": "Mirana",
-      "attr": "agility"
+      "attr": "agility",
+      "icon": "assets/heroes/mirana.png"
     },
     {
       "id": "npc_dota_hero_muerta",
+      "shortName": "muerta",
       "name": "Muerta",
-      "attr": "intellect"
+      "attr": "intellect",
+      "icon": "assets/heroes/muerta.png"
     },
     {
       "id": "npc_dota_hero_oracle",
+      "shortName": "oracle",
       "name": "Oracle",
-      "attr": "intellect"
+      "attr": "intellect",
+      "icon": "assets/heroes/oracle.png"
     },
     {
       "id": "npc_dota_hero_snapfire",
+      "shortName": "snapfire",
       "name": "Snapfire",
-      "attr": "all"
+      "attr": "all",
+      "icon": "assets/heroes/snapfire.png"
     },
     {
       "id": "npc_dota_hero_sniper",
+      "shortName": "sniper",
       "name": "Sniper",
-      "attr": "agility"
+      "attr": "agility",
+      "icon": "assets/heroes/sniper.png"
     },
     {
       "id": "npc_dota_hero_spirit_breaker",
+      "shortName": "spirit_breaker",
       "name": "Spirit Breaker",
-      "attr": "strength"
+      "attr": "strength",
+      "icon": "assets/heroes/spirit_breaker.png"
     },
     {
       "id": "npc_dota_hero_techies",
+      "shortName": "techies",
       "name": "Techies",
-      "attr": "all"
+      "attr": "all",
+      "icon": "assets/heroes/techies.png"
     },
     {
       "id": "npc_dota_hero_shredder",
+      "shortName": "shredder",
       "name": "Timbersaw",
-      "attr": "strength"
+      "attr": "strength",
+      "icon": "assets/heroes/shredder.png"
     },
     {
       "id": "npc_dota_hero_troll_warlord",
+      "shortName": "troll_warlord",
       "name": "Troll Warlord",
-      "attr": "agility"
+      "attr": "agility",
+      "icon": "assets/heroes/troll_warlord.png"
     },
     {
       "id": "npc_dota_hero_ursa",
+      "shortName": "ursa",
       "name": "Ursa",
-      "attr": "agility"
+      "attr": "agility",
+      "icon": "assets/heroes/ursa.png"
     },
     {
       "id": "npc_dota_hero_venomancer",
+      "shortName": "venomancer",
       "name": "Venomancer",
-      "attr": "all"
+      "attr": "all",
+      "icon": "assets/heroes/venomancer.png"
     },
     {
       "id": "npc_dota_hero_void_spirit",
+      "shortName": "void_spirit",
       "name": "Void Spirit",
-      "attr": "all"
+      "attr": "all",
+      "icon": "assets/heroes/void_spirit.png"
     },
     {
       "id": "npc_dota_hero_windrunner",
+      "shortName": "windrunner",
       "name": "Windranger",
-      "attr": "all"
+      "attr": "all",
+      "icon": "assets/heroes/windrunner.png"
     }
   ],
   "categories": [

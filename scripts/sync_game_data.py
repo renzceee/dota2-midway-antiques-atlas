@@ -20,7 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ICONS_DIR = ROOT / "assets" / "icons"
+HEROES_DIR = ROOT / "assets" / "heroes"
 ICONS_DIR.mkdir(parents=True, exist_ok=True)
+HEROES_DIR.mkdir(parents=True, exist_ok=True)
 
 DATA_BASE = "https://midwaywiki.com/data/"
 ICON_BASE = "https://midwaywiki.com/"
@@ -315,20 +317,43 @@ def main() -> None:
 
     raw_items_list = json.loads(raw_items.decode("utf-8"))
     raw_heroes_list = json.loads(raw_heroes.decode("utf-8"))
-    icons_manifest = json.loads(raw_icons.decode("utf-8")).get("items", {})
+    full_manifest = json.loads(raw_icons.decode("utf-8"))
+    icons_manifest = full_manifest.get("items", {})
+    hero_icons_manifest = full_manifest.get("heroes", {})
 
     hero_names = {h["id"]: h["name_en"] for h in raw_heroes_list}
     heroes_sorted = sorted(
         [
             {
                 "id": h["id"],
+                "shortName": h.get("short_name") or h["id"].replace("npc_dota_hero_", ""),
                 "name": h["name_en"],
                 "attr": (h.get("primary_attribute") or "").replace("DOTA_ATTRIBUTE_", "").lower(),
+                "icon": f"assets/heroes/{h.get('short_name') or h['id'].replace('npc_dota_hero_', '')}.png",
             }
             for h in raw_heroes_list
         ],
         key=lambda x: x["name"],
     )
+
+    # Download all 31 hero portraits locally
+    print(f"  Syncing {len(heroes_sorted)} hero portraits into {HEROES_DIR}...")
+    def fetch_hero_icon(h_obj: dict) -> tuple[str, str]:
+        dest = HEROES_DIR / f"{h_obj['shortName']}.png"
+        if dest.exists() and is_valid_image(dest.read_bytes()):
+            return h_obj["shortName"], "cached"
+        rel = hero_icons_manifest.get(h_obj["id"])
+        if rel:
+            st, data = fetch_bytes(ICON_BASE + rel.lstrip("/"), timeout=15)
+            if st == 200 and is_valid_image(data):
+                dest.write_bytes(data)
+                return h_obj["shortName"], "downloaded"
+        return h_obj["shortName"], "missing"
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        h_results = list(pool.map(fetch_hero_icon, heroes_sorted))
+    h_missing = [n for n, s in h_results if s == "missing"]
+    print(f"  Hero portraits ready: {len(h_results) - len(h_missing)}/{len(h_results)}, missing: {h_missing}")
 
     equip_raw = [i for i in raw_items_list if i.get("category") != "special"]
     raw_to_cid = {i["id"]: canonical_id(i["id"]) for i in equip_raw}

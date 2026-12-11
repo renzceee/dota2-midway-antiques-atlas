@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261211-2" />
+  <link rel="stylesheet" href="styles.css?v=20261211-3" />
 </head>
 <body>
   <!-- Fixed Top Command Bar -->
@@ -30,7 +30,7 @@
         </div>
       </div>
 
-      <!-- View Mode Switcher: Tree Atlas vs Browse Cards -->
+      <!-- View Mode Switcher: Tree Atlas vs Browse Cards vs Hero Matcher -->
       <div class="view-switcher" role="tablist" aria-label="View mode">
         <button type="button" class="view-tab active" id="viewTabTree" data-view="tree" role="tab" aria-selected="true">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -49,6 +49,15 @@
             <rect x="9" y="9" width="5" height="4.5" rx="1" />
           </svg>
           Browse Cards
+        </button>
+        <button type="button" class="view-tab" id="viewTabHeroes" data-view="heroes" role="tab" aria-selected="false">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="6" cy="5.2" r="2.3" />
+            <path d="M1.8 13c.4-2.3 2-3.6 4.2-3.6s3.8 1.3 4.2 3.6" stroke-linecap="round" />
+            <circle cx="11.5" cy="6" r="1.7" />
+            <path d="M10.4 9.7c1.6.2 2.9 1.2 3.3 3.3" stroke-linecap="round" />
+          </svg>
+          Hero Matcher
         </button>
       </div>
     </div>
@@ -208,6 +217,7 @@
     <div class="lineage-banner" id="lineageBanner" hidden>
       <span class="lineage-dot" aria-hidden="true"></span>
       <span id="lineageBannerText">Highlighting crafting lineage</span>
+      <button type="button" class="lineage-heroes-btn" id="lineageHeroesBtn" hidden>View Heroes</button>
       <button type="button" class="lineage-clear-btn" id="lineageClearBtn">Clear</button>
     </div>
 
@@ -255,6 +265,36 @@
     <div class="cards-container" id="cardsContainer"></div>
   </section>
 
+  <!-- Hero Matcher View (Select 1 or More Items -> See Eligible Heroes) -->
+  <section class="heroes-view" id="heroesView" aria-label="Item to Hero Compatibility Matcher" hidden>
+    <div class="heroes-shell">
+      <div class="hm-picker-panel">
+        <div class="hm-panel-head">
+          <h2>Select Items</h2>
+          <p>Pick one or more Antiques / Shop items to see which heroes can roll them in a run.</p>
+        </div>
+        <div class="hm-search-wrap">
+          <svg class="hm-search-icon" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" />
+            <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round" />
+          </svg>
+          <input type="text" id="hmItemSearch" class="hm-search-input" placeholder="Search items (e.g. Khanda, Arcane Boots, Apex)..." autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="hm-tier-tabs" id="hmTierTabs">
+          <button type="button" class="mini-filter active" data-hm-tier="antiques">Antiques (26)</button>
+          <button type="button" class="mini-filter" data-hm-tier="upgraded">Shop Upgrades</button>
+          <button type="button" class="mini-filter" data-hm-tier="all">All 183</button>
+        </div>
+        <div class="hm-item-list" id="hmItemList"></div>
+      </div>
+
+      <div class="hm-results-panel">
+        <div class="hm-selected-bar" id="hmSelectedBar"></div>
+        <div class="hm-results-body" id="hmResultsBody"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Hover Quick-Spec Tooltip -->
   <div class="hover-tooltip" id="hoverTooltip" role="tooltip" hidden></div>
 
@@ -263,7 +303,7 @@
     <div class="inspector-inner" id="inspectorInner"></div>
   </aside>
 
-  <script src="data.js?v=20261211-2"></script>
-  <script src="app.js?v=20261211-2"></script>
+  <script src="data.js?v=20261211-3"></script>
+  <script src="app.js?v=20261211-3"></script>
 </body>
 </html>

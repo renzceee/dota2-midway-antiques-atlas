@@ -444,6 +444,10 @@
     activeHero: "", // hero name or ""
     cardsStatusFilter: "all",
     searchQuery: "",
+    hmSelectedItems: [], // Item IDs selected in Hero Matcher
+    hmTierFilter: "antiques", // 'antiques' | 'upgraded' | 'all'
+    hmSearchQuery: "",
+    hmShowIneligible: false,
     selectedUid: null,
     selectedItemId: null,
     highlightedNodeUids: new Set(),
@@ -494,6 +498,7 @@
 
   const viewTabTreeEl = document.getElementById("viewTabTree");
   const viewTabCardsEl = document.getElementById("viewTabCards");
+  const viewTabHeroesEl = document.getElementById("viewTabHeroes");
   const scopeSwitcherEl = document.getElementById("scopeSwitcher");
   const branchPillsEl = document.getElementById("branchPills");
   const heroPickerWrapEl = document.getElementById("heroPickerWrap");
@@ -514,6 +519,13 @@
   const cardsStatusFilterEl = document.getElementById("cardsStatusFilter");
   const cardsViewEl = document.getElementById("cardsView");
   const cardsContainerEl = document.getElementById("cardsContainer");
+
+  const heroesViewEl = document.getElementById("heroesView");
+  const hmItemSearchEl = document.getElementById("hmItemSearch");
+  const hmTierTabsEl = document.getElementById("hmTierTabs");
+  const hmItemListEl = document.getElementById("hmItemList");
+  const hmSelectedBarEl = document.getElementById("hmSelectedBar");
+  const hmResultsBodyEl = document.getElementById("hmResultsBody");
 
   const helpHintEl = document.getElementById("helpHint");
   const helpHintCloseEl = document.getElementById("helpHintClose");
@@ -537,6 +549,7 @@
 
   const lineageBannerEl = document.getElementById("lineageBanner");
   const lineageBannerTextEl = document.getElementById("lineageBannerText");
+  const lineageHeroesBtnEl = document.getElementById("lineageHeroesBtn");
   const lineageClearBtnEl = document.getElementById("lineageClearBtn");
 
   const minimapPanelEl = document.getElementById("minimapPanel");
@@ -654,6 +667,39 @@
     ])
   );
 
+  function createHeroPortraitEl(heroObj, sizeClass = "") {
+    const h = typeof heroObj === "string" ? HERO_BY_NAME.get(heroObj) : heroObj;
+    const name = h ? h.name : String(heroObj || "");
+    const attr = h && h.attr ? h.attr : "all";
+    const box = document.createElement("div");
+    box.className = `hero-portrait-box ${sizeClass} attr-${attr}`.trim();
+    box.title = name;
+
+    if (h && h.icon) {
+      const img = document.createElement("img");
+      img.className = "hero-portrait-img";
+      img.src = h.icon;
+      img.alt = name;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.draggable = false;
+      img.onerror = () => {
+        img.remove();
+        const mono = document.createElement("span");
+        mono.className = "hero-portrait-mono";
+        mono.textContent = makeMonogram(name);
+        box.appendChild(mono);
+      };
+      box.appendChild(img);
+    } else {
+      const mono = document.createElement("span");
+      mono.className = "hero-portrait-mono";
+      mono.textContent = makeMonogram(name);
+      box.appendChild(mono);
+    }
+    return box;
+  }
+
   function renderHeroPickerList(filterText = "") {
     const q = filterText.trim().toLowerCase();
     heroPickerListEl.innerHTML = "";
@@ -695,12 +741,21 @@
         btn.className = `hero-opt ${isSel ? "selected" : ""}`;
         btn.setAttribute("role", "option");
         const count = HERO_ANTIQUE_COUNTS.get(h.name) || 0;
-        btn.innerHTML = `
-          <span class="hero-attr-dot attr-${h.attr || "all"}"></span>
-          <span class="hero-opt-name">${h.name}</span>
-          <span class="hero-opt-count">${count} ant.</span>
-          ${isSel ? '<span class="hero-opt-check">✓</span>' : ""}
-        `;
+        btn.appendChild(createHeroPortraitEl(h, "xs"));
+        const nameEl = document.createElement("span");
+        nameEl.className = "hero-opt-name";
+        nameEl.textContent = h.name;
+        btn.appendChild(nameEl);
+        const cntEl = document.createElement("span");
+        cntEl.className = "hero-opt-count";
+        cntEl.textContent = `${count} ant.`;
+        btn.appendChild(cntEl);
+        if (isSel) {
+          const chk = document.createElement("span");
+          chk.className = "hero-opt-check";
+          chk.textContent = "✓";
+          btn.appendChild(chk);
+        }
         btn.addEventListener("click", () => {
           setHeroFilter(h.name);
           closeHeroPicker();
@@ -1163,6 +1218,10 @@
       btn.classList.toggle("active", btn.dataset.branch === branchId);
     });
 
+    if (state.viewMode === "heroes") {
+      setViewMode("tree");
+    }
+
     if (state.viewMode === "cards") {
       renderCardsView();
       cardsViewEl.scrollTo({ top: 0, behavior: "smooth" });
@@ -1278,21 +1337,32 @@
     if (hasSelection && state.selectedUid) {
       const n = NODE_BY_UID.get(state.selectedUid);
       let label = n ? n.label : "";
+      let heroCount = 0;
       if (n && n.itemId) {
         const item = ITEMS[n.itemId];
         const occ = (NODES_BY_ITEM_ID.get(n.itemId) || []).length;
+        heroCount = (item.heroes || []).length;
         label =
           occ > 1 && n.itemId !== "recipe"
             ? `${item.name} — showing all ${occ} crafting paths`
             : `${item.name} — crafting lineage`;
       }
       lineageBannerTextEl.textContent = label;
+      if (heroCount > 0 && n && n.itemId) {
+        lineageHeroesBtnEl.textContent = `${heroCount} / ${HEROES.length} Heroes →`;
+        lineageHeroesBtnEl.dataset.itemId = n.itemId;
+        lineageHeroesBtnEl.hidden = false;
+      } else {
+        lineageHeroesBtnEl.hidden = true;
+      }
       lineageBannerEl.hidden = false;
     } else if (activeHero) {
       const count = ALL_FINISHED_ANTIQUES.filter((id) => itemAvailableForHero(id, activeHero)).length;
       lineageBannerTextEl.textContent = `Hero Pool: ${activeHero} (${count} / 26 Antiques rollable)`;
+      lineageHeroesBtnEl.hidden = true;
       lineageBannerEl.hidden = false;
     } else {
+      lineageHeroesBtnEl.hidden = true;
       lineageBannerEl.hidden = true;
     }
 
@@ -1341,6 +1411,11 @@
 
   function selectItemById(itemId, { pan = true, scale = 0.94, allowScopeSwitch = true } = {}) {
     if (!ITEMS[itemId]) return;
+
+    if (state.viewMode === "heroes") {
+      openHeroMatcherForItem(itemId, true);
+      return;
+    }
 
     if (state.viewMode === "cards") {
       const existing = (NODES_BY_ITEM_ID.get(itemId) || [])[0];
@@ -1711,32 +1786,46 @@
       inspectorInnerEl.appendChild(sec);
     }
 
-    // Hero Pool Section (from datamined heroes list!)
+    // Hero Roll Pool Section (Visual Portraits Grid + Open in Hero Matcher!)
     if (item.heroes && item.heroes.length > 0) {
       const sec = document.createElement("div");
       sec.className = "insp-section";
 
       const title = document.createElement("div");
       title.className = "insp-section-title";
-      title.innerHTML = `<span>Hero Roll Pool</span><span>${item.heroes.length} / ${HEROES.length} heroes</span>`;
+      const leftLbl = document.createElement("span");
+      leftLbl.textContent = `Heroes Who Can Use (${item.heroes.length} / ${HEROES.length})`;
+      const matcherBtn = document.createElement("button");
+      matcherBtn.type = "button";
+      matcherBtn.className = "insp-section-link";
+      matcherBtn.textContent = "Open Hero Matcher →";
+      matcherBtn.addEventListener("click", () => {
+        openHeroMatcherForItem(item.id);
+      });
+      title.appendChild(leftLbl);
+      title.appendChild(matcherBtn);
       sec.appendChild(title);
 
-      const pills = document.createElement("div");
-      pills.className = "insp-hero-pills";
+      const grid = document.createElement("div");
+      grid.className = "insp-hero-grid";
       item.heroes.forEach((hName) => {
-        const hp = document.createElement("button");
-        hp.type = "button";
-        hp.className = `hero-pill ${state.activeHero === hName ? "active-hero" : ""}`;
-        hp.textContent = hName;
-        hp.title = `Filter atlas by ${hName}'s hero pool`;
-        hp.addEventListener("click", () => {
+        const hObj = HERO_BY_NAME.get(hName);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `insp-hero-card ${state.activeHero === hName ? "active-hero" : ""}`;
+        card.title = `Click to filter atlas by ${hName}'s shop pool`;
+        card.appendChild(createHeroPortraitEl(hObj || hName));
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = hName;
+        card.appendChild(nameSpan);
+        card.addEventListener("click", () => {
           const next = state.activeHero === hName ? "" : hName;
           setHeroFilter(next);
           openInspector(node);
         });
-        pills.appendChild(hp);
+        grid.appendChild(card);
       });
-      sec.appendChild(pills);
+      sec.appendChild(grid);
       inspectorInnerEl.appendChild(sec);
     }
 
@@ -1994,6 +2083,11 @@
     closeSearchDropdown();
     searchInputEl.blur();
 
+    if (state.viewMode === "heroes") {
+      openHeroMatcherForItem(item.id, true);
+      return;
+    }
+
     if (state.viewMode === "cards") {
       // Auto-switch scope to All Shop Items if selecting a non-antique shop item in Cards view
       if (state.scope === "antiques" && !item.countsForAchievement && item.tier !== "intermediate") {
@@ -2108,23 +2202,271 @@
     if (state.viewMode === "cards") renderCardsView();
   }
 
+  function openHeroMatcherForItem(itemId, addToExisting = false) {
+    if (!ITEMS[itemId]) return;
+    if (addToExisting) {
+      if (!state.hmSelectedItems.includes(itemId)) state.hmSelectedItems.push(itemId);
+    } else {
+      state.hmSelectedItems = [itemId];
+    }
+    closeInspector();
+    setViewMode("heroes");
+  }
+
+  function renderHeroMatcherPicker() {
+    const q = state.hmSearchQuery.trim().toLowerCase();
+    const tierF = state.hmTierFilter;
+    const pool = SEARCH_INDEX.filter((it) => {
+      if (tierF === "antiques" && !it.countsForAchievement) return false;
+      if (tierF === "upgraded" && it.tier !== "upgraded" && it.tier !== "intermediate") return false;
+      if (!q) return true;
+      return `${it.name} ${it.tier} ${groupDisplayName(it)}`.toLowerCase().includes(q);
+    });
+
+    hmItemListEl.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    if (pool.length === 0) {
+      hmItemListEl.innerHTML = `<div class="hero-picker-empty">No matching items found.</div>`;
+      return;
+    }
+
+    pool.forEach((it) => {
+      const isSel = state.hmSelectedItems.includes(it.id);
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = `hm-item-row ${isSel ? "selected" : ""}`;
+      row.appendChild(createIconEl(it.id, "sm"));
+
+      const meta = document.createElement("div");
+      meta.className = "hm-item-meta";
+      meta.innerHTML = `
+        <div class="hm-item-name">${it.name}</div>
+        <div class="hm-item-sub">${tierDisplayLabel(it.tier)} • ${formatGold(it.gold)}</div>
+      `;
+      row.appendChild(meta);
+
+      const badge = document.createElement("span");
+      badge.className = "hm-item-badge";
+      const hCount = (it.heroes || []).length;
+      badge.textContent = hCount > 0 ? `${hCount}/${HEROES.length}` : "All";
+      row.appendChild(badge);
+
+      row.addEventListener("click", () => {
+        if (isSel) {
+          state.hmSelectedItems = state.hmSelectedItems.filter((id) => id !== it.id);
+        } else {
+          state.hmSelectedItems.push(it.id);
+        }
+        renderHeroMatcherView();
+      });
+
+      frag.appendChild(row);
+    });
+    hmItemListEl.appendChild(frag);
+  }
+
+  function renderHeroMatcherResults() {
+    hmSelectedBarEl.innerHTML = "";
+    hmResultsBodyEl.innerHTML = "";
+
+    const selIds = state.hmSelectedItems.filter((id) => ITEMS[id]);
+
+    if (selIds.length === 0) {
+      hmSelectedBarEl.innerHTML = `<span class="cards-group-meta">No items selected — pick an item on the left or choose a quick pick below.</span>`;
+      const empty = document.createElement("div");
+      empty.className = "hm-empty-state";
+      empty.innerHTML = `
+        <h3>Who Can Use This Item?</h3>
+        <p>Select any Antique or Shop item (like <strong>Khanda</strong>, <strong>Arcane Boots</strong>, or <strong>Devil's Will</strong>) to see every eligible hero portrait. Select <strong>2+ items</strong> to find heroes who can craft all of them in one run!</p>
+      `;
+      const quick = document.createElement("div");
+      quick.className = "hm-quick-picks";
+      ["khanda", "devils_will", "arcane_boots", "arcanists_armor", "vermillion_robe", "trident", "force_boots", "watchers_gaze"].forEach((id) => {
+        const it = ITEMS[id];
+        if (!it) return;
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "gc-link-btn";
+        chip.textContent = it.name;
+        chip.addEventListener("click", () => {
+          state.hmSelectedItems = [id];
+          renderHeroMatcherView();
+        });
+        quick.appendChild(chip);
+      });
+      empty.appendChild(quick);
+      hmResultsBodyEl.appendChild(empty);
+      return;
+    }
+
+    // Selected items bar
+    selIds.forEach((id) => {
+      const it = ITEMS[id];
+      const chip = document.createElement("span");
+      chip.className = "hm-selected-chip";
+      chip.appendChild(createIconEl(id, "xs"));
+      chip.appendChild(document.createTextNode(it.name));
+      const rem = document.createElement("button");
+      rem.type = "button";
+      rem.className = "hm-chip-remove";
+      rem.setAttribute("aria-label", `Remove ${it.name}`);
+      rem.innerHTML = "&times;";
+      rem.addEventListener("click", () => {
+        state.hmSelectedItems = state.hmSelectedItems.filter((x) => x !== id);
+        renderHeroMatcherView();
+      });
+      chip.appendChild(rem);
+      hmSelectedBarEl.appendChild(chip);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "hm-bar-actions";
+
+    const toggleInel = document.createElement("button");
+    toggleInel.type = "button";
+    toggleInel.className = `mini-filter ${state.hmShowIneligible ? "active" : ""}`;
+    toggleInel.textContent = state.hmShowIneligible ? "Hide Ineligible" : "Show Ineligible";
+    toggleInel.addEventListener("click", () => {
+      state.hmShowIneligible = !state.hmShowIneligible;
+      renderHeroMatcherResults();
+    });
+    actions.appendChild(toggleInel);
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "btn-ghost-danger";
+    clearBtn.textContent = "Clear";
+    clearBtn.addEventListener("click", () => {
+      state.hmSelectedItems = [];
+      renderHeroMatcherView();
+    });
+    actions.appendChild(clearBtn);
+    hmSelectedBarEl.appendChild(actions);
+
+    // Compute eligible vs ineligible heroes
+    const eligible = [];
+    const ineligible = [];
+    HEROES.forEach((h) => {
+      const missingItems = selIds.filter((id) => !itemAvailableForHero(id, h.name));
+      if (missingItems.length === 0) eligible.push(h);
+      else ineligible.push({ hero: h, missing: missingItems });
+    });
+
+    // Summary banner
+    const banner = document.createElement("div");
+    banner.className = "hm-summary-banner";
+    const namesJoined = selIds.map((id) => ITEMS[id].name).join(" + ");
+    banner.innerHTML = `
+      <div>
+        <h3>${eligible.length} / ${HEROES.length} Heroes Can Use ${selIds.length === 1 ? namesJoined : `All ${selIds.length} Items`}</h3>
+        <p>${
+          eligible.length > 0
+            ? `Click any hero below to filter the Tree Atlas by their full Midway of Madness roll pool.`
+            : `No single hero has all ${selIds.length} selected items in their roll pool — check partial matches below or remove an item.`
+        }</p>
+      </div>
+    `;
+    if (selIds.length === 1) {
+      const openTree = document.createElement("button");
+      openTree.type = "button";
+      openTree.className = "gc-link-btn";
+      openTree.textContent = `View ${ITEMS[selIds[0]].name} in Tree →`;
+      openTree.addEventListener("click", () => {
+        setViewMode("tree");
+        selectItemById(selIds[0], { pan: true, scale: 0.94, allowScopeSwitch: true });
+      });
+      banner.appendChild(openTree);
+    }
+    hmResultsBodyEl.appendChild(banner);
+
+    // Group eligible heroes by primary attribute
+    const attrMeta = [
+      { key: "strength", label: "Strength Heroes", dot: "attr-strength" },
+      { key: "agility", label: "Agility Heroes", dot: "attr-agility" },
+      { key: "intellect", label: "Intelligence Heroes", dot: "attr-intellect" },
+      { key: "all", label: "Universal Heroes", dot: "attr-all" },
+    ];
+
+    const makeHeroCard = (h, missingIds = []) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `hm-hero-card ${missingIds.length > 0 ? "ineligible" : ""}`;
+      card.appendChild(createHeroPortraitEl(h, "lg"));
+      const info = document.createElement("div");
+      info.className = "hm-hero-info";
+      const antCount = HERO_ANTIQUE_COUNTS.get(h.name) || 0;
+      const subTxt =
+        missingIds.length > 0
+          ? `Missing: ${missingIds.map((id) => ITEMS[id]?.name).join(", ")}`
+          : `${antCount} Antiques in pool • View →`;
+      info.innerHTML = `
+        <div class="hm-hero-name">${h.name}</div>
+        <div class="hm-hero-sub">${subTxt}</div>
+      `;
+      card.appendChild(info);
+      card.addEventListener("click", () => {
+        setHeroFilter(h.name);
+        setViewMode("tree");
+        if (selIds.length === 1 && missingIds.length === 0) {
+          selectItemById(selIds[0], { pan: true, scale: 0.9, allowScopeSwitch: true });
+        }
+      });
+      return card;
+    };
+
+    attrMeta.forEach((am) => {
+      const groupHeroes = eligible.filter((h) => (h.attr || "all") === am.key);
+      if (groupHeroes.length === 0) return;
+      const sec = document.createElement("div");
+      sec.innerHTML = `<h4 class="hm-attr-group-title"><span class="hero-attr-dot ${am.dot}"></span>${am.label} (${groupHeroes.length})</h4>`;
+      const grid = document.createElement("div");
+      grid.className = "hm-heroes-grid";
+      groupHeroes.forEach((h) => grid.appendChild(makeHeroCard(h)));
+      sec.appendChild(grid);
+      hmResultsBodyEl.appendChild(sec);
+    });
+
+    // Show Ineligible (or Partial matches when 0 exact matches on multi-item)
+    if ((state.hmShowIneligible || eligible.length === 0) && ineligible.length > 0) {
+      ineligible.sort((a, b) => a.missing.length - b.missing.length || a.hero.name.localeCompare(b.hero.name));
+      const sec = document.createElement("div");
+      sec.innerHTML = `<h4 class="hm-attr-group-title">Ineligible / Partial Matches (${ineligible.length})</h4>`;
+      const grid = document.createElement("div");
+      grid.className = "hm-heroes-grid";
+      ineligible.forEach((entry) => grid.appendChild(makeHeroCard(entry.hero, entry.missing)));
+      sec.appendChild(grid);
+      hmResultsBodyEl.appendChild(sec);
+    }
+  }
+
+  function renderHeroMatcherView() {
+    renderHeroMatcherPicker();
+    renderHeroMatcherResults();
+  }
+
   function setViewMode(mode) {
     state.viewMode = mode;
     const isTree = mode === "tree";
+    const isCards = mode === "cards";
+    const isHeroes = mode === "heroes";
 
     viewTabTreeEl.classList.toggle("active", isTree);
     viewTabTreeEl.setAttribute("aria-selected", String(isTree));
-    viewTabCardsEl.classList.toggle("active", !isTree);
-    viewTabCardsEl.setAttribute("aria-selected", String(!isTree));
+    viewTabCardsEl.classList.toggle("active", isCards);
+    viewTabCardsEl.setAttribute("aria-selected", String(isCards));
+    viewTabHeroesEl.classList.toggle("active", isHeroes);
+    viewTabHeroesEl.setAttribute("aria-selected", String(isHeroes));
 
     viewportEl.hidden = !isTree;
-    cardsViewEl.hidden = isTree;
+    cardsViewEl.hidden = !isCards;
+    heroesViewEl.hidden = !isHeroes;
     treeControlsGroupEl.hidden = !isTree;
-    cardsControlsGroupEl.hidden = isTree;
+    cardsControlsGroupEl.hidden = !isCards;
 
     clearHoverPreview();
     if (isTree) updateMinimapViewport();
-    else renderCardsView();
+    else if (isCards) renderCardsView();
+    else if (isHeroes) renderHeroMatcherView();
   }
 
   function setLayoutMode(nextMode, refocus = true) {
@@ -2401,16 +2743,33 @@
 
         const footer = document.createElement("div");
         footer.className = "gc-footer";
-        const usedBy = USED_IN[item.id] || [];
-        const footMeta = document.createElement("span");
-        footMeta.className = "cards-group-meta";
-        const heroTxt = item.heroes && item.heroes.length ? `${item.heroes.length}/${HEROES.length} heroes` : "";
-        if (usedBy.length > 0) {
-          footMeta.textContent = `Builds into: ${usedBy.slice(0, 2).map((u) => ITEMS[u.id]?.name).join(", ")}${usedBy.length > 2 ? ` +${usedBy.length - 2}` : ""}`;
-        } else if (heroTxt) {
-          footMeta.textContent = `Pool: ${heroTxt}`;
+        const itemHeroes = item.heroes || [];
+        if (itemHeroes.length > 0) {
+          const stackBtn = document.createElement("button");
+          stackBtn.type = "button";
+          stackBtn.className = "gc-hero-stack-btn";
+          stackBtn.title = `See all ${itemHeroes.length} heroes who can roll ${item.name}`;
+          const avatars = document.createElement("span");
+          avatars.className = "gc-hero-avatars";
+          itemHeroes.slice(0, 5).forEach((hn) => avatars.appendChild(createHeroPortraitEl(hn, "xs")));
+          stackBtn.appendChild(avatars);
+          const lbl = document.createElement("span");
+          lbl.textContent = `${itemHeroes.length}/${HEROES.length} Heroes`;
+          stackBtn.appendChild(lbl);
+          stackBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            openHeroMatcherForItem(item.id);
+          });
+          footer.appendChild(stackBtn);
         } else {
-          footMeta.textContent = tierDisplayLabel(item.tier);
+          const usedBy = USED_IN[item.id] || [];
+          const footMeta = document.createElement("span");
+          footMeta.className = "cards-group-meta";
+          footMeta.textContent =
+            usedBy.length > 0
+              ? `Builds into: ${usedBy.slice(0, 2).map((u) => ITEMS[u.id]?.name).join(", ")}`
+              : tierDisplayLabel(item.tier);
+          footer.appendChild(footMeta);
         }
 
         const treeBtn = document.createElement("button");
@@ -2423,7 +2782,6 @@
           selectItemById(item.id, { pan: true, scale: 0.94, allowScopeSwitch: true });
         });
 
-        footer.appendChild(footMeta);
         footer.appendChild(treeBtn);
         card.appendChild(footer);
 
@@ -2667,6 +3025,25 @@
     // View tabs, Scope switcher, Hero filter, Compact toggle
     viewTabTreeEl.addEventListener("click", () => setViewMode("tree"));
     viewTabCardsEl.addEventListener("click", () => setViewMode("cards"));
+    viewTabHeroesEl.addEventListener("click", () => setViewMode("heroes"));
+
+    lineageHeroesBtnEl.addEventListener("click", () => {
+      const iid = lineageHeroesBtnEl.dataset.itemId;
+      if (iid) openHeroMatcherForItem(iid);
+    });
+
+    hmItemSearchEl.addEventListener("input", () => {
+      state.hmSearchQuery = hmItemSearchEl.value;
+      renderHeroMatcherPicker();
+    });
+
+    hmTierTabsEl.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".mini-filter");
+      if (!btn) return;
+      state.hmTierFilter = btn.dataset.hmTier;
+      hmTierTabsEl.querySelectorAll(".mini-filter").forEach((b) => b.classList.toggle("active", b === btn));
+      renderHeroMatcherPicker();
+    });
 
     scopeSwitcherEl.addEventListener("click", (ev) => {
       const btn = ev.target.closest(".scope-btn");
@@ -2837,7 +3214,10 @@
     });
 
     document.addEventListener("keydown", (ev) => {
-      const inInput = document.activeElement === searchInputEl || document.activeElement === heroPickerSearchEl;
+      const inInput =
+        document.activeElement === searchInputEl ||
+        document.activeElement === heroPickerSearchEl ||
+        document.activeElement === hmItemSearchEl;
       if (ev.key === "/" && !inInput) {
         ev.preventDefault();
         searchInputEl.focus();
