@@ -496,7 +496,14 @@
   const viewTabCardsEl = document.getElementById("viewTabCards");
   const scopeSwitcherEl = document.getElementById("scopeSwitcher");
   const branchPillsEl = document.getElementById("branchPills");
-  const heroFilterSelectEl = document.getElementById("heroFilterSelect");
+  const heroPickerWrapEl = document.getElementById("heroPickerWrap");
+  const heroPickerBtnEl = document.getElementById("heroPickerBtn");
+  const heroPickerDotEl = document.getElementById("heroPickerDot");
+  const heroPickerLabelEl = document.getElementById("heroPickerLabel");
+  const heroPickerClearEl = document.getElementById("heroPickerClear");
+  const heroPickerMenuEl = document.getElementById("heroPickerMenu");
+  const heroPickerSearchEl = document.getElementById("heroPickerSearch");
+  const heroPickerListEl = document.getElementById("heroPickerList");
 
   const treeControlsGroupEl = document.getElementById("treeControlsGroup");
   const cardsControlsGroupEl = document.getElementById("cardsControlsGroup");
@@ -639,15 +646,96 @@
      4. SUB-BAR DYNAMIC PILLS & HERO FILTER
      ------------------------------------------------------------------------ */
 
-  function populateHeroFilter() {
+  const HERO_BY_NAME = new Map(HEROES.map((h) => [h.name, h]));
+  const HERO_ANTIQUE_COUNTS = new Map(
+    HEROES.map((h) => [
+      h.name,
+      ALL_FINISHED_ANTIQUES.filter((id) => itemAvailableForHero(id, h.name)).length,
+    ])
+  );
+
+  function renderHeroPickerList(filterText = "") {
+    const q = filterText.trim().toLowerCase();
+    heroPickerListEl.innerHTML = "";
     const frag = document.createDocumentFragment();
-    HEROES.forEach((h) => {
-      const opt = document.createElement("option");
-      opt.value = h.name;
-      opt.textContent = h.name;
-      frag.appendChild(opt);
-    });
-    heroFilterSelectEl.appendChild(frag);
+
+    if (!q) {
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = `hero-opt ${state.activeHero === "" ? "selected" : ""}`;
+      allBtn.setAttribute("role", "option");
+      allBtn.innerHTML = `
+        <span class="hero-attr-dot"></span>
+        <span class="hero-opt-name">All ${HEROES.length} Heroes</span>
+        <span class="hero-opt-count">26</span>
+        ${state.activeHero === "" ? '<span class="hero-opt-check">✓</span>' : ""}
+      `;
+      allBtn.addEventListener("click", () => {
+        setHeroFilter("");
+        closeHeroPicker();
+      });
+      frag.appendChild(allBtn);
+
+      const div = document.createElement("div");
+      div.className = "hero-picker-divider";
+      frag.appendChild(div);
+    }
+
+    const filtered = HEROES.filter((h) => !q || h.name.toLowerCase().includes(q) || (h.attr || "").includes(q));
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "hero-picker-empty";
+      empty.textContent = "No matching heroes.";
+      frag.appendChild(empty);
+    } else {
+      filtered.forEach((h) => {
+        const isSel = state.activeHero === h.name;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `hero-opt ${isSel ? "selected" : ""}`;
+        btn.setAttribute("role", "option");
+        const count = HERO_ANTIQUE_COUNTS.get(h.name) || 0;
+        btn.innerHTML = `
+          <span class="hero-attr-dot attr-${h.attr || "all"}"></span>
+          <span class="hero-opt-name">${h.name}</span>
+          <span class="hero-opt-count">${count} ant.</span>
+          ${isSel ? '<span class="hero-opt-check">✓</span>' : ""}
+        `;
+        btn.addEventListener("click", () => {
+          setHeroFilter(h.name);
+          closeHeroPicker();
+        });
+        frag.appendChild(btn);
+      });
+    }
+
+    heroPickerListEl.appendChild(frag);
+  }
+
+  function openHeroPicker() {
+    heroPickerMenuEl.hidden = false;
+    heroPickerBtnEl.setAttribute("aria-expanded", "true");
+    heroPickerSearchEl.value = "";
+    renderHeroPickerList("");
+    setTimeout(() => heroPickerSearchEl.focus(), 0);
+  }
+
+  function closeHeroPicker() {
+    heroPickerMenuEl.hidden = true;
+    heroPickerBtnEl.setAttribute("aria-expanded", "false");
+  }
+
+  function syncHeroPickerButton() {
+    const hero = HERO_BY_NAME.get(state.activeHero);
+    heroPickerLabelEl.textContent = hero ? hero.name : `All ${HEROES.length} Heroes`;
+    heroPickerBtnEl.classList.toggle("hero-active", Boolean(hero));
+    heroPickerClearEl.hidden = !hero;
+    heroPickerDotEl.className = `hero-attr-dot ${hero ? `attr-${hero.attr || "all"}` : ""}`.trim();
+  }
+
+  function populateHeroFilter() {
+    syncHeroPickerButton();
+    renderHeroPickerList("");
   }
 
   function renderBranchPills() {
@@ -2015,8 +2103,7 @@
 
   function setHeroFilter(heroName) {
     state.activeHero = heroName || "";
-    heroFilterSelectEl.value = state.activeHero;
-    heroFilterSelectEl.classList.toggle("hero-active", Boolean(state.activeHero));
+    syncHeroPickerButton();
     applyHighlightState();
     if (state.viewMode === "cards") renderCardsView();
   }
@@ -2586,8 +2673,30 @@
       if (btn) setScope(btn.dataset.scope, true);
     });
 
-    heroFilterSelectEl.addEventListener("change", () => {
-      setHeroFilter(heroFilterSelectEl.value);
+    heroPickerBtnEl.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (heroPickerMenuEl.hidden) openHeroPicker();
+      else closeHeroPicker();
+    });
+
+    heroPickerClearEl.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      setHeroFilter("");
+    });
+
+    heroPickerSearchEl.addEventListener("input", () => {
+      renderHeroPickerList(heroPickerSearchEl.value);
+    });
+
+    heroPickerSearchEl.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        closeHeroPicker();
+        heroPickerBtnEl.focus();
+      } else if (ev.key === "Enter") {
+        ev.preventDefault();
+        const firstOpt = heroPickerListEl.querySelector(".hero-opt");
+        if (firstOpt) firstOpt.click();
+      }
     });
 
     layoutModeToggleEl.addEventListener("click", () => {
@@ -2720,6 +2829,7 @@
 
     document.addEventListener("click", (ev) => {
       if (!ev.target.closest("#searchWrap")) closeSearchDropdown();
+      if (!ev.target.closest("#heroPickerWrap")) closeHeroPicker();
       if (!ev.target.closest(".topbar-right")) {
         achPopoverEl.hidden = true;
         achievementBtnEl.setAttribute("aria-expanded", "false");
@@ -2727,7 +2837,7 @@
     });
 
     document.addEventListener("keydown", (ev) => {
-      const inInput = document.activeElement === searchInputEl;
+      const inInput = document.activeElement === searchInputEl || document.activeElement === heroPickerSearchEl;
       if (ev.key === "/" && !inInput) {
         ev.preventDefault();
         searchInputEl.focus();
@@ -2737,7 +2847,9 @@
       if (inInput) return;
 
       if (ev.key === "Escape") {
-        if (!achPopoverEl.hidden) {
+        if (!heroPickerMenuEl.hidden) {
+          closeHeroPicker();
+        } else if (!achPopoverEl.hidden) {
           achPopoverEl.hidden = true;
           achievementBtnEl.setAttribute("aria-expanded", "false");
         } else {
