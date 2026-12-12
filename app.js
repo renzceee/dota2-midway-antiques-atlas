@@ -439,7 +439,7 @@
     scope: "antiques", // 'antiques' | 'shop'
     layoutMode: "star", // 'star' | 'linear'
     viewMode: "tree", // 'tree' | 'cards'
-    compactTree: false,
+    compactTree: true,
     activeBranch: "all",
     activeHero: "", // hero name or ""
     cardsStatusFilter: "all",
