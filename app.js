@@ -12,9 +12,6 @@
     return;
   }
 
-  const STORAGE_KEY = "mom_antiques_crafted_v1";
-  const ACHIEVEMENT_TARGET = 22;
-
   const ITEMS = DATA.items;
   const HEROES = DATA.heroes;
   const CATEGORIES = DATA.categories;
@@ -411,31 +408,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. STATE & PERSISTENCE
+     2. STATE
      ------------------------------------------------------------------------ */
 
-  function loadCrafted() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return new Set();
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return new Set();
-      return new Set(parsed.filter((id) => ALL_FINISHED_ANTIQUES.includes(id)));
-    } catch {
-      return new Set();
-    }
-  }
-
-  function saveCrafted(set) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
-    } catch {
-      // Ignore private browsing quota errors
-    }
-  }
-
   const state = {
-    crafted: loadCrafted(),
     scope: "antiques", // 'antiques' | 'shop'
     layoutMode: "star", // 'star' | 'linear'
     viewMode: "tree", // 'tree' | 'cards'
@@ -535,17 +511,6 @@
   const searchDropdownEl = document.getElementById("searchDropdown");
   const searchKbdEl = document.getElementById("searchKbd");
   const searchClearEl = document.getElementById("searchClear");
-
-  const achievementBtnEl = document.getElementById("achievementBtn");
-  const achCountEl = document.getElementById("achCount");
-  const achBarFillEl = document.getElementById("achBarFill");
-  const achPopoverEl = document.getElementById("achPopover");
-  const achPopCloseEl = document.getElementById("achPopClose");
-  const achPopSubtitleEl = document.getElementById("achPopSubtitle");
-  const achCraftedTotalEl = document.getElementById("achCraftedTotal");
-  const achRemainingEl = document.getElementById("achRemaining");
-  const achPopListEl = document.getElementById("achPopList");
-  const clearCraftedBtnEl = document.getElementById("clearCraftedBtn");
 
   const lineageBannerEl = document.getElementById("lineageBanner");
   const lineageBannerTextEl = document.getElementById("lineageBannerText");
@@ -944,15 +909,11 @@
       } else {
         const item = ITEMS[node.itemId];
         const isPrimary = Boolean(node.isPrimaryCard);
-        const isQualifying = Boolean(item.countsForAchievement) && isPrimary;
         const isAntiqueRef = Boolean(node.isAntiqueIngredient);
         const tierClass = isAntiqueRef ? "node-antique-ref" : `node-${item.tier}`;
 
         el.className = `tree-node node-item ${tierClass}`;
         el.dataset.itemId = node.itemId;
-        if (isQualifying && state.crafted.has(node.itemId)) {
-          el.classList.add("crafted");
-        }
 
         el.appendChild(createIconEl(node.itemId, isPrimary ? "antique-sz" : ""));
 
@@ -1043,20 +1004,6 @@
         }
 
         el.appendChild(body);
-
-        if (isQualifying) {
-          const checkBtn = document.createElement("button");
-          checkBtn.type = "button";
-          checkBtn.className = "crafted-dot-btn";
-          checkBtn.title = "Toggle Crafted for 22-Antique Achievement";
-          checkBtn.setAttribute("aria-label", `Toggle crafted status for ${item.name}`);
-          checkBtn.innerHTML = `<svg viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.2L5.5 10.2L11.5 3.8"/></svg>`;
-          checkBtn.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            toggleCrafted(node.itemId);
-          });
-          el.appendChild(checkBtn);
-        }
       }
 
       nodeElMap.set(node.uid, el);
@@ -1543,30 +1490,6 @@
       inspectorInnerEl.appendChild(cdMana);
     }
 
-    // Mark as Crafted CTA for the 26 Qualifying Antiques
-    if (item.countsForAchievement) {
-      const isCrafted = state.crafted.has(item.id);
-      const toggleCard = document.createElement("div");
-      toggleCard.className = `crafted-toggle-card ${isCrafted ? "is-crafted" : ""}`;
-
-      const info = document.createElement("div");
-      info.className = "crafted-toggle-info";
-      info.innerHTML = `
-        <strong>${isCrafted ? "Crafted ✓" : "22-Antique Achievement"}</strong>
-        <span>${isCrafted ? "Counted toward your achievement goal" : "Counts as 1 of 26 qualifying Antiques"}</span>
-      `;
-
-      const switchBtn = document.createElement("button");
-      switchBtn.type = "button";
-      switchBtn.className = "crafted-switch-btn";
-      switchBtn.textContent = isCrafted ? "Crafted ✓" : "Mark as Crafted";
-      switchBtn.addEventListener("click", () => toggleCrafted(item.id));
-
-      toggleCard.appendChild(info);
-      toggleCard.appendChild(switchBtn);
-      inspectorInnerEl.appendChild(toggleCard);
-    }
-
     if (item.note) {
       const noteEl = document.createElement("div");
       noteEl.className = "insp-note";
@@ -1861,113 +1784,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. ACHIEVEMENT TRACKER (22-ANTIQUE PROGRESS + LOCALSTORAGE)
-     ------------------------------------------------------------------------ */
-
-  function toggleCrafted(antiqueId) {
-    if (!ALL_FINISHED_ANTIQUES.includes(antiqueId)) return;
-    if (state.crafted.has(antiqueId)) state.crafted.delete(antiqueId);
-    else state.crafted.add(antiqueId);
-    saveCrafted(state.crafted);
-    syncCraftedUI();
-
-    if (state.selectedItemId === antiqueId && document.body.classList.contains("inspector-open")) {
-      const selNode = NODE_BY_UID.get(state.selectedUid) || { uid: `virtual_${antiqueId}`, itemId: antiqueId, depth: 2 };
-      openInspector(selNode);
-    }
-  }
-
-  function syncCraftedUI() {
-    const count = state.crafted.size;
-    const pct = Math.min(100, Math.round((count / ACHIEVEMENT_TARGET) * 100));
-    const remaining = Math.max(0, ACHIEVEMENT_TARGET - count);
-    const completed = count >= ACHIEVEMENT_TARGET;
-
-    achCountEl.textContent = `${count} / ${ACHIEVEMENT_TARGET}`;
-    achBarFillEl.style.width = `${pct}%`;
-    achievementBtnEl.classList.toggle("completed", completed);
-
-    achCraftedTotalEl.textContent = String(count);
-    achRemainingEl.textContent = completed ? "Done!" : String(remaining);
-    achPopSubtitleEl.textContent = completed
-      ? `Achievement unlocked! (${count} of 26 Antiques crafted)`
-      : `Craft ${remaining} more Antique${remaining === 1 ? "" : "s"} to complete`;
-
-    // Sync canvas Antique cards
-    ALL_NODES.forEach((n) => {
-      if (n.isPrimaryCard && ITEMS[n.itemId]?.countsForAchievement) {
-        const el = nodeElMap.get(n.uid);
-        if (el) el.classList.toggle("crafted", state.crafted.has(n.itemId));
-      }
-    });
-
-    // Sync category crafted counts
-    if (state.scope === "antiques") {
-      CATEGORIES.forEach((cat) => {
-        const catEl = nodeElMap.get(`cat_${cat.id}`);
-        if (!catEl) return;
-        const ids = CATEGORY_ANTIQUES[cat.id];
-        const done = ids.filter((id) => state.crafted.has(id)).length;
-        const subEl = catEl.querySelector(".node-category-sub");
-        if (subEl) {
-          subEl.textContent = done > 0 ? `${cat.subtitle} • ${done}/${ids.length} crafted` : cat.subtitle;
-        }
-      });
-    }
-
-    renderAchievementList();
-    renderMinimap();
-    if (state.viewMode === "cards") renderCardsView();
-  }
-
-  function renderAchievementList() {
-    achPopListEl.innerHTML = "";
-    const frag = document.createDocumentFragment();
-
-    ALL_FINISHED_ANTIQUES.forEach((id) => {
-      const item = ITEMS[id];
-      const isCrafted = state.crafted.has(id);
-
-      const row = document.createElement("div");
-      row.className = `ach-row ${isCrafted ? "crafted" : ""}`;
-
-      const chk = document.createElement("button");
-      chk.type = "button";
-      chk.className = "ach-row-check";
-      chk.setAttribute("aria-label", `Mark ${item.name} as crafted`);
-      chk.innerHTML = `<svg viewBox="0 0 14 14" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.2L5.5 10.2L11.5 3.8"/></svg>`;
-      chk.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        toggleCrafted(id);
-      });
-
-      row.appendChild(chk);
-      row.appendChild(createIconEl(id, "sm"));
-
-      const name = document.createElement("span");
-      name.className = "ach-row-name";
-      name.textContent = item.name;
-      row.appendChild(name);
-
-      const gold = document.createElement("span");
-      gold.className = "ach-row-gold";
-      gold.textContent = formatGold(item.gold);
-      row.appendChild(gold);
-
-      row.addEventListener("click", () => {
-        achPopoverEl.hidden = true;
-        achievementBtnEl.setAttribute("aria-expanded", "false");
-        selectItemById(id, { pan: true, scale: 0.94 });
-      });
-
-      frag.appendChild(row);
-    });
-
-    achPopListEl.appendChild(frag);
-  }
-
-  /* ------------------------------------------------------------------------
-     10. UNIVERSAL SEARCH (ALL 183 ITEMS, STATS, ABILITIES, HEROES)
+     9. UNIVERSAL SEARCH (ALL 183 ITEMS, STATS, ABILITIES, HEROES)
      ------------------------------------------------------------------------ */
 
   const SEARCH_INDEX = Object.values(ITEMS)
@@ -2026,12 +1843,9 @@
         const usedCount = (USED_IN[item.id] || []).length;
         const extra = usedCount > 0 ? ` • Used in ${usedCount}` : "";
         const newTag = item.isNew ? '<span class="tag-new">NEW</span>' : "";
-        const craftedTag = state.crafted.has(item.id)
-          ? '<span style="color:var(--emerald-bright);font-size:11px;font-weight:700">✓</span>'
-          : "";
 
         meta.innerHTML = `
-          <div class="search-item-title">${item.name} ${newTag} ${craftedTag}</div>
+          <div class="search-item-title">${item.name} ${newTag}</div>
           <div class="search-item-sub">${tierDisplayLabel(item.tier)} • ${groupDisplayName(item)}${extra}</div>
         `;
         btn.appendChild(meta);
@@ -2173,7 +1987,6 @@
 
     computeTreeData();
     renderTree();
-    syncCraftedUI();
 
     // Reset stale UIDs from the previous tree before restoring selection or hero filter
     state.selectedUid = null;
@@ -2591,8 +2404,6 @@
 
     const matchesStatus = (item) => {
       if (statusFilter === "new") return Boolean(item.isNew);
-      if (statusFilter === "crafted") return state.crafted.has(item.id);
-      if (statusFilter === "uncrafted") return item.countsForAchievement && !state.crafted.has(item.id);
       if (statusFilter === "intermediates") return item.tier === "intermediate";
       return true;
     };
@@ -2633,10 +2444,9 @@
           .map((id) => ITEMS[id])
           .filter((it) => it && matchesQuery(it) && matchesStatus(it));
         if (items.length > 0) {
-          const craftedInCat = CATEGORY_ANTIQUES[cat.id].filter((id) => state.crafted.has(id)).length;
           groups.push({
             title: cat.name,
-            subtitle: `${items.length} shown • ${craftedInCat}/${CATEGORY_ANTIQUES[cat.id].length} crafted`,
+            subtitle: `${items.length} Antiques`,
             accent: cat.accent,
             items,
           });
@@ -2668,9 +2478,8 @@
       grid.className = "cards-grid";
 
       group.items.forEach((item) => {
-        const isCrafted = state.crafted.has(item.id);
         const card = document.createElement("article");
-        card.className = `gallery-card tier-${item.tier} ${isCrafted ? "crafted" : ""}`;
+        card.className = `gallery-card tier-${item.tier}`;
 
         const top = document.createElement("div");
         top.className = "gc-top";
@@ -2699,18 +2508,6 @@
         titleBlock.appendChild(sub);
         hero.appendChild(titleBlock);
         top.appendChild(hero);
-
-        if (item.countsForAchievement) {
-          const craftBtn = document.createElement("button");
-          craftBtn.type = "button";
-          craftBtn.className = "gc-craft-btn";
-          craftBtn.textContent = isCrafted ? "Crafted ✓" : "Mark Crafted";
-          craftBtn.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            toggleCrafted(item.id);
-          });
-          top.appendChild(craftBtn);
-        }
         card.appendChild(top);
 
         card.appendChild(buildRecipeStripEl(item));
@@ -2857,9 +2654,7 @@
       let fill = "#7c8fa8";
       if (n.kind === "root") fill = "#f4d38a";
       else if (n.kind === "category") fill = n.category.accent;
-      else if (n.isPrimaryCard && ITEMS[n.itemId]?.countsForAchievement) {
-        fill = state.crafted.has(n.itemId) ? "#34d399" : "#dfb35e";
-      } else if (n.tier === "antique") fill = "#dfb35e";
+      else if (n.tier === "antique") fill = "#dfb35e";
       else if (n.tier === "intermediate") fill = "#2dd4bf";
       else if (n.tier === "upgraded") fill = "#60a5fa";
       else if (n.tier === "recipe") fill = "#9e8554";
@@ -3194,34 +2989,9 @@
       searchInputEl.focus();
     });
 
-    // Achievement Popover
-    achievementBtnEl.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const willOpen = achPopoverEl.hidden;
-      achPopoverEl.hidden = !willOpen;
-      achievementBtnEl.setAttribute("aria-expanded", String(willOpen));
-    });
-    achPopCloseEl.addEventListener("click", () => {
-      achPopoverEl.hidden = true;
-      achievementBtnEl.setAttribute("aria-expanded", "false");
-    });
-    clearCraftedBtnEl.addEventListener("click", () => {
-      if (state.crafted.size === 0) return;
-      state.crafted.clear();
-      saveCrafted(state.crafted);
-      syncCraftedUI();
-      if (state.selectedItemId && document.body.classList.contains("inspector-open")) {
-        openInspector(NODE_BY_UID.get(state.selectedUid) || { uid: `virtual_${state.selectedItemId}`, itemId: state.selectedItemId, depth: 2 });
-      }
-    });
-
     document.addEventListener("click", (ev) => {
       if (!ev.target.closest("#searchWrap")) closeSearchDropdown();
       if (!ev.target.closest("#heroPickerWrap")) closeHeroPicker();
-      if (!ev.target.closest(".topbar-right")) {
-        achPopoverEl.hidden = true;
-        achievementBtnEl.setAttribute("aria-expanded", "false");
-      }
     });
 
     document.addEventListener("keydown", (ev) => {
@@ -3240,9 +3010,6 @@
       if (ev.key === "Escape") {
         if (!heroPickerMenuEl.hidden) {
           closeHeroPicker();
-        } else if (!achPopoverEl.hidden) {
-          achPopoverEl.hidden = true;
-          achievementBtnEl.setAttribute("aria-expanded", "false");
         } else {
           clearSelection(true);
         }
@@ -3305,7 +3072,6 @@
     renderBranchPills();
     computeTreeData();
     renderTree();
-    syncCraftedUI();
     bindEvents();
     focusReadableStart(0);
     renderMinimap();

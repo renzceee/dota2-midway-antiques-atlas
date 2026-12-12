@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261212-3" />
+  <link rel="stylesheet" href="styles.css?v=20261212-4" />
 </head>
 <body>
   <!-- Fixed Top Command Bar -->
@@ -83,54 +83,6 @@
       <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>&times;</button>
       <div class="search-dropdown" id="searchDropdown" role="listbox" hidden></div>
     </div>
-
-    <!-- 22-Antique Achievement Tracker -->
-    <div class="topbar-right">
-      <button type="button" class="achievement-widget" id="achievementBtn" aria-expanded="false" title="Track 22-Antique Achievement Progress">
-        <div class="ach-header">
-          <span class="ach-label">
-            <svg class="ach-trophy" viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
-              <path d="M5 3a1 1 0 00-1 1v2a4 4 0 003 3.87V12H5.5a.75.75 0 000 1.5h9a.75.75 0 000-1.5H13V9.87A4 4 0 0016 6V4a1 1 0 00-1-1H5zm-2 2h1v1a2.5 2.5 0 01-1-.8V5zm14 0v.2a2.5 2.5 0 01-1 .8V5h1zM6 15.5a.75.75 0 01.75-.75h6.5a.75.75 0 010 1.5h-6.5a.75.75 0 01-.75-.75z" />
-            </svg>
-            Crafted Goal
-          </span>
-          <span class="ach-count" id="achCount">0 / 22</span>
-        </div>
-        <div class="ach-bar-track" aria-hidden="true">
-          <div class="ach-bar-fill" id="achBarFill" style="width: 0%"></div>
-        </div>
-      </button>
-
-      <!-- Achievement Popover -->
-      <div class="ach-popover" id="achPopover" hidden>
-        <div class="ach-pop-head">
-          <div>
-            <h3>22-Antique Achievement</h3>
-            <p id="achPopSubtitle">Craft 22 of the 26 qualifying Antiques</p>
-          </div>
-          <button type="button" class="icon-btn-sm" id="achPopClose" aria-label="Close achievement panel">&times;</button>
-        </div>
-        <div class="ach-pop-stats">
-          <div class="ach-stat">
-            <span class="ach-stat-val" id="achCraftedTotal">0</span>
-            <span class="ach-stat-lbl">Crafted</span>
-          </div>
-          <div class="ach-stat">
-            <span class="ach-stat-val" id="achRemaining">22</span>
-            <span class="ach-stat-lbl">To Goal</span>
-          </div>
-          <div class="ach-stat">
-            <span class="ach-stat-val">26</span>
-            <span class="ach-stat-lbl">Qualifying</span>
-          </div>
-        </div>
-        <div class="ach-pop-list" id="achPopList"></div>
-        <div class="ach-pop-footer">
-          <span class="ach-note">Vambrace counts toward the 26 qualifying Antiques.</span>
-          <button type="button" class="btn-ghost-danger" id="clearCraftedBtn">Reset All</button>
-        </div>
-      </div>
-    </div>
   </header>
 
   <!-- Secondary Filter & Display Controls Sub-bar -->
@@ -186,8 +138,6 @@
         <div class="cards-filter-pills" id="cardsStatusFilter">
           <button type="button" class="mini-filter active" data-filter="all">All</button>
           <button type="button" class="mini-filter" data-filter="new">NEW (4)</button>
-          <button type="button" class="mini-filter" data-filter="uncrafted">Uncrafted</button>
-          <button type="button" class="mini-filter" data-filter="crafted">Crafted</button>
           <button type="button" class="mini-filter" data-filter="intermediates">Intermediates (7)</button>
         </div>
       </div>
@@ -210,7 +160,6 @@
       <span class="legend-item"><i class="swatch swatch-intermediate"></i>Intermediate</span>
       <span class="legend-item"><i class="swatch swatch-upgraded"></i>Shop Upgrade</span>
       <span class="legend-item"><i class="swatch swatch-base"></i>Base</span>
-      <span class="legend-item"><i class="swatch swatch-crafted"></i>Crafted</span>
     </div>
 
     <!-- Active Selection Banner -->
@@ -303,7 +252,7 @@
     <div class="inspector-inner" id="inspectorInner"></div>
   </aside>
 
-  <script src="data.js?v=20261212-3"></script>
-  <script src="app.js?v=20261212-3"></script>
+  <script src="data.js?v=20261212-4"></script>
+  <script src="app.js?v=20261212-4"></script>
 </body>
 </html>
