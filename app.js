@@ -1290,6 +1290,16 @@
     walkDown(startNode);
   }
 
+  function isNodeExcludedByHero(node, heroName) {
+    if (!heroName || !node || node.kind !== "item") return false;
+    let primary = node;
+    while (primary && primary.depth > 2) primary = primary.parent;
+    const primaryOk = primary && primary.itemId ? itemAvailableForHero(primary.itemId, heroName) : true;
+    if (node.itemId === "recipe") return !primaryOk;
+    const itemOk = itemAvailableForHero(node.itemId, heroName);
+    return !itemOk || !primaryOk;
+  }
+
   function applyHighlightState() {
     const hasSelection = state.highlightedNodeUids.size > 0;
     const activeHero = state.activeHero;
@@ -1302,16 +1312,7 @@
       el.classList.toggle("lineage", hasSelection && isLit);
       el.classList.toggle("selected", isSelected);
 
-      // Apply hero pool dimming when no explicit node selection is overriding
-      let heroExcluded = false;
-      if (activeHero && node && node.kind === "item" && node.itemId !== "recipe") {
-        // Check if this node or its primary ancestor is in hero's pool
-        const itemOk = itemAvailableForHero(node.itemId, activeHero);
-        let primary = node;
-        while (primary && primary.depth > 2) primary = primary.parent;
-        const primaryOk = primary && primary.itemId ? itemAvailableForHero(primary.itemId, activeHero) : true;
-        heroExcluded = !itemOk || !primaryOk;
-      }
+      const heroExcluded = isNodeExcludedByHero(node, activeHero);
       el.classList.toggle("hero-excluded", !hasSelection && heroExcluded);
     });
 
@@ -1323,13 +1324,7 @@
       let heroDim = false;
       if (activeHero && !hasSelection) {
         const toNode = NODE_BY_UID.get(path.dataset.to);
-        if (toNode && toNode.kind === "item") {
-          let primary = toNode;
-          while (primary && primary.depth > 2) primary = primary.parent;
-          if (primary && primary.itemId && !itemAvailableForHero(primary.itemId, activeHero)) {
-            heroDim = true;
-          }
-        }
+        heroDim = isNodeExcludedByHero(toNode, activeHero);
       }
       path.classList.toggle("edge-hero-dim", heroDim);
     });
@@ -2172,6 +2167,41 @@
     hoverTooltipEl.style.top = `${Math.max(pad, top)}px`;
   }
 
+  function rebuildTreePreservingState({ refocus = true, panSelected = false } = {}) {
+    const prevItemId = state.selectedItemId;
+    const wasDrawerOpen = document.body.classList.contains("inspector-open");
+
+    computeTreeData();
+    renderTree();
+    syncCraftedUI();
+
+    // Reset stale UIDs from the previous tree before restoring selection or hero filter
+    state.selectedUid = null;
+    state.highlightedNodeUids.clear();
+    state.highlightedEdgeKeys.clear();
+
+    if (prevItemId && NODES_BY_ITEM_ID.has(prevItemId)) {
+      const list = NODES_BY_ITEM_ID.get(prevItemId);
+      const primary = list.find((n) => n.isPrimaryCard) || list[0];
+      selectNode(primary, {
+        pan: panSelected,
+        openDrawer: wasDrawerOpen,
+        scale: panSelected ? Math.max(state.camera.scale, 0.86) : null,
+      });
+    } else {
+      state.selectedItemId = null;
+      if (!prevItemId || !wasDrawerOpen) closeInspector();
+      applyHighlightState();
+      if (refocus && state.viewMode === "tree") {
+        if (state.compactTree && state.scope === "antiques" && state.activeBranch === "all") {
+          fitEntireTree(420);
+        } else {
+          focusBranch(state.activeBranch, 440);
+        }
+      }
+    }
+  }
+
   function setScope(nextScope, refocus = true) {
     if (state.scope === nextScope) return;
     state.scope = nextScope;
@@ -2182,16 +2212,11 @@
     });
 
     renderBranchPills();
-    computeTreeData();
-    renderTree();
-    syncCraftedUI();
-    applyHighlightState();
+    rebuildTreePreservingState({ refocus, panSelected: refocus });
 
     if (state.viewMode === "cards") {
       renderCardsView();
       cardsViewEl.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (refocus) {
-      focusReadableStart(420);
     }
   }
 
@@ -2200,6 +2225,7 @@
     syncHeroPickerButton();
     applyHighlightState();
     if (state.viewMode === "cards") renderCardsView();
+    else if (state.viewMode === "heroes") renderHeroMatcherResults();
   }
 
   function openHeroMatcherForItem(itemId, addToExisting = false) {
@@ -2478,16 +2504,7 @@
     layoutModeToggleEl.classList.toggle("star-active", isStar);
     layoutModeLabelEl.textContent = isStar ? "★ Star Layout" : "→ Linear Tree";
 
-    const prevItemId = state.selectedItemId;
-    computeTreeData();
-    renderTree();
-    syncCraftedUI();
-
-    if (prevItemId && NODES_BY_ITEM_ID.has(prevItemId)) {
-      selectItemById(prevItemId, { pan: true, scale: 0.88, allowScopeSwitch: false });
-    } else if (refocus) {
-      focusBranch(state.activeBranch, 460);
-    }
+    rebuildTreePreservingState({ refocus, panSelected: refocus });
   }
 
   function setCompactTree(compact, refocus = true) {
@@ -2495,21 +2512,7 @@
     treeCompactToggleEl.classList.toggle("compact-on", compact);
     treeCompactLabelEl.textContent = compact ? "Compact Overview" : "Full Tree";
 
-    const prevItemId = state.selectedItemId;
-    computeTreeData();
-    renderTree();
-    syncCraftedUI();
-
-    if (prevItemId && NODES_BY_ITEM_ID.has(prevItemId)) {
-      selectItemById(prevItemId, { pan: false, scale: state.camera.scale, allowScopeSwitch: false });
-    } else {
-      clearSelection(false);
-    }
-
-    if (refocus) {
-      if (compact && state.scope === "antiques") fitEntireTree(420);
-      else focusBranch(state.activeBranch, 440);
-    }
+    rebuildTreePreservingState({ refocus, panSelected: false });
   }
 
   function buildRecipeStripEl(item) {
@@ -2849,7 +2852,7 @@
 
     ALL_NODES.forEach((n) => {
       const lit = state.highlightedNodeUids.has(n.uid);
-      const dimmed = hasHighlight && !lit;
+      const dimmed = (hasHighlight && !lit) || (!hasHighlight && isNodeExcludedByHero(n, state.activeHero));
 
       let fill = "#7c8fa8";
       if (n.kind === "root") fill = "#f4d38a";
