@@ -2464,6 +2464,9 @@
     cardsControlsGroupEl.hidden = !isCards;
 
     clearHoverPreview();
+    closeInspector();
+    closeHeroPicker();
+    closeSearchDropdown();
     if (isTree) updateMinimapViewport();
     else if (isCards) renderCardsView();
     else if (isHeroes) renderHeroMatcherView();
@@ -3026,6 +3029,11 @@
     viewTabTreeEl.addEventListener("click", () => setViewMode("tree"));
     viewTabCardsEl.addEventListener("click", () => setViewMode("cards"));
     viewTabHeroesEl.addEventListener("click", () => setViewMode("heroes"));
+
+    // Clicking empty background in Browse Cards closes the inspector drawer
+    cardsViewEl.addEventListener("click", (ev) => {
+      if (!ev.target.closest(".gallery-card")) closeInspector();
+    });
 
     lineageHeroesBtnEl.addEventListener("click", () => {
       const iid = lineageHeroesBtnEl.dataset.itemId;
